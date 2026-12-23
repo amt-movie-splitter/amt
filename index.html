@@ -17,21 +17,18 @@ button{padding:14px;border-radius:14px;border:none;font-weight:800;cursor:pointe
 .btn-green{background:linear-gradient(90deg,#00c853,#00e676);color:white}
 .btn-dark{background:#2d2d4a;color:white;border:1px solid #444}
 .btn-orange{background:linear-gradient(90deg,#ff9800,#FFD700);color:#000}
-.btn-blue{background:linear-gradient(90deg,#00b0ff,#00e5ff);color:white}
-.pick-card{display:flex;align-items:center;gap:14px;background:#1e1e35;border:2.5px solid #ff2e8a;border-radius:20px;padding:16px;cursor:pointer}
-.pick-card:active{transform:scale(.98);background:#2a2a4a}
+.pick-card{display:flex;align-items:center;gap:14px;background:#1e1e35;border:2.5px solid #ff2e8a;border-radius:20px;padding:16px}
 .pick-card.cyan{border-color:#00e5ff}
 .pick-icon{width:62px;height:62px;min-width:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px}
 .pick-icon.pink{background:#ff2e8a}
 .pick-icon.cyanbg{background:#00b8d4}
+.pick-icon.purplebg{background:#8b5cf6}
 .pick-info b{font-size:20px}
 .pick-info span{font-size:14px;color:#aaa}
 .pick-info small{font-size:13px;color:#FFD700}
 video{width:100%;border-radius:16px;background:#000;aspect-ratio:16/9}
 .part{background:#2a2a45;padding:14px;border-radius:16px;margin:10px 0;display:flex;gap:10px;align-items:center}
 .part-info{flex:1;font-size:14px;line-height:1.7}
-.part-btns{display:flex;flex-direction:column;gap:8px;width:115px;min-width:115px}
-.part-btns button{padding:10px 6px;font-size:13px;width:100%}
 .logo-opt{border:2px solid #444;padding:12px 6px;border-radius:16px;cursor:pointer;text-align:center;flex:1;font-size:13px;background:#23233a}
 .logo-opt.active{border-color:#ff2e8a;background:#3a1a3a}
 .small{font-size:13px;color:#bbb;line-height:1.6}
@@ -40,37 +37,30 @@ video{width:100%;border-radius:16px;background:#000;aspect-ratio:16/9}
 #myLogoPreview{width:120px;border-radius:14px;display:none;margin-top:8px;border:3px solid #FFD700}
 .video-wrap{position:relative}
 .my-logo-overlay{position:absolute;z-index:10;pointer-events:none;display:none}
-.now-playing{background:#3a1a3a;border:1.5px solid #ff2e8a;padding:10px;border-radius:12px;margin-bottom:10px;display:none;text-align:center;font-weight:700}
+.file-input{width:100%;padding:12px;background:#2a2a44;color:white;border:1px solid #555;border-radius:12px;margin-top:12px}
 </style>
 </head>
 <body>
-<div class="top"><h1>✂️ AMT Movie Splitter 👑</h1><p>အကွက်ကို နှိပ်ပြီး Video ရွေး → Logo အုပ် → ခွဲ → ကြည့် / Download!</p></div>
+<div class="top"><h1>✂️ AMT Movie Splitter 👑</h1><p>MP4 အစုံ ရတယ်! H.265 / MKV / MOV / AVI အကုန် ပြောင်းပေးမယ်!</p></div>
 
 <div class="box">
-<h2>1. Video ရွေး</h2>
-<div class="pick-card" onclick="document.getElementById('videoFile').click()">
-<div class="pick-icon pink">🎬</div>
-<div class="pick-info"><b>Video ထည့်ရန် - ဒီနေရာ နှိပ်ပါ 👆</b><br><span>MP4 / MKV / MOV / AVI အကုန် ရတယ်!</span><br><small id="videoInfo">Video မရွေးရသေးဘူး - ဒီအကွက်ကို နှိပ်ပါ!</small></div>
-</div>
-<input type="file" id="videoFile" accept="video/*" style="display:none">
+<h2>1. Video ရွေး - MP4 အစုံ</h2>
+<div class="pick-card"><div class="pick-icon pink">🎬</div><div class="pick-info"><b>Video ထည့်ရန်</b><br><span>MP4 / MKV / MOV / AVI အကုန် ရတယ်!</span><br><small id="videoInfo">Video မရွေးရသေးဘူး</small></div></div>
+<input type="file" id="videoFile" accept="video/*,.mp4,.mkv,.mov,.avi,.webm,.m4v" class="file-input">
 <div id="convertBox" style="display:none;margin-top:12px">
-<p class="small" style="color:#FFD700">⚠️ ဒီ Video က H.265 ဖြစ်လို့ တိုက်ရိုက် မရဘူး - ပြောင်းပေးမယ်!</p>
+<p class="small" style="color:#FFD700">⚠️ ဒီ Video က Chrome မှာ တိုက်ရိုက် ဖွင့်လို့ မရဘူး (H.265) - ဆိုက်ထဲမှာ ပြောင်းပေးမယ်!</p>
 <button class="btn-orange" id="convertBtn" onclick="convertVideo()">🔄 H.264 ပြောင်းမယ် - နှိပ်ပါ!</button>
 <div class="progress-bg"><div class="progress-bar" id="convertBar"></div></div>
 <p class="small" id="convertText">မပြောင်းရသေးဘူး</p>
 </div>
 <div class="video-wrap" style="margin-top:14px"><video id="previewVideo" controls playsinline preload="auto"></video><img id="overlayLogo" class="my-logo-overlay" src=""><canvas id="recordCanvas" style="display:none"></canvas></div>
-<div id="nowPlaying" class="now-playing">▶️ အခု ကြည့်နေတာ: <span id="nowPlayingText"></span></div>
 <button class="btn-dark" onclick="document.getElementById('previewVideo').play()" style="margin-top:8px">▶️ Video ဖွင့်ရန် နှိပ်ပါ</button>
 </div>
 
 <div class="box">
 <h2>2. AMT Logo ရွေး</h2>
-<div class="pick-card cyan" onclick="document.getElementById('myLogoFile').click()">
-<div class="pick-icon cyanbg">🖼️</div>
-<div class="pick-info"><b>AMT Logo ထည့်ရန် - ဒီနေရာ နှိပ်ပါ 👆</b><br><span>PNG • နှိပ်ပြီး ရွေးပါ</span></div>
-</div>
-<input type="file" id="myLogoFile" accept="image/*" style="display:none">
+<div class="pick-card cyan"><div class="pick-icon cyanbg">🖼️</div><div class="pick-info"><b>AMT Logo ထည့်ရန်</b><br><span>PNG • အောက်က Choose File ကို နှိပ်ပါ</span></div></div>
+<input type="file" id="myLogoFile" accept="image/*" class="file-input">
 <img id="myLogoPreview">
 <input type="text" id="logoText" value="AMT" style="background:#2a2a44;color:white;border:1px solid #555">
 </div>
@@ -89,4 +79,58 @@ video{width:100%;border-radius:16px;background:#000;aspect-ratio:16/9}
 
 <div class="box">
 <h2>4. ဇာတ်ကား နာမည်</h2>
-<input type="text" id="titleInput" placeholder="
+<input type="text" id="titleInput" placeholder="ဥပမာ: Yangon Movie" style="background:#1e1e35;color:white">
+<select id="splitMin" style="margin-top:12px"><option value="6" selected>✂️ 6 မိနစ် 1 ပုဒ် ⭐</option><option value="5">✂️ 5 မိနစ် 1 ပုဒ်</option><option value="10">✂️ 10 မိနစ် 1 ပုဒ်</option></select>
+<button class="btn-main" onclick="startSplit()" style="margin-top:12px">✂️ AMT Logo နဲ့ အုပ်ပြီး ခွဲမယ်!</button>
+</div>
+
+<div class="box" id="resultBox" style="display:none">
+<h2>📱 ခွဲပြီးတဲ့ အပိုင်းတွေ</h2>
+<p>စုစုပေါင်း: <b id="totalCount">0</b> ပုဒ် | ⏱️ <b id="totalTime"></b></p>
+<div class="progress-bg"><div class="progress-bar" id="progressBar"></div></div>
+<p class="small" id="progressText">0%</p>
+<div id="partsList"></div>
+</div>
+<p style="text-align:center;color:#666;font-size:12px">Made with ❤️ by AMT 👑</p>
+<script>
+let selectedLogo='top-right';let videoURL='';let videoDuration=0;let myLogoURL='';let myLogoImg=null;let splitParts=[];let currentFile=null;let ffmpegLoaded=false;
+function selectLogo(el,pos){document.querySelectorAll('.logo-opt').forEach(x=>x.classList.remove('active'));el.classList.add('active');selectedLogo=pos;updateOverlay();}
+function getLogoStyle(){let size=document.getElementById('logoSize').value;let w=size==='small'?'18%':size==='large'?'32%':'24%';let pos={};if(selectedLogo==='top-right'){pos.top='8px';pos.right='8px';}if(selectedLogo==='top-left'){pos.top='8px';pos.left='8px';}if(selectedLogo==='bottom-right'){pos.bottom='8px';pos.right='8px';}if(selectedLogo==='bottom-left'){pos.bottom='8px';pos.left='8px';}return{w,pos};}
+function updateOverlay(){let o=document.getElementById('overlayLogo');if(myLogoURL){o.src=myLogoURL;o.style.display='block';}else{o.style.display='none';}let s=getLogoStyle();o.style.width=s.w;o.style.top=s.pos.top||'auto';o.style.bottom=s.pos.bottom||'auto';o.style.left=s.pos.left||'auto';o.style.right=s.pos.right||'auto';}
+function previewMyLogo(){if(!videoURL){alert('Video အရင် တင်ပါ!');return;}updateOverlay();let v=document.getElementById('previewVideo');v.play();setTimeout(()=>v.pause(),1500);}
+function fmt(sec){let m=Math.floor(sec/60);let s=Math.floor(sec%60);return m+':'+String(s).padStart(2,'0');}
+function setupVideo(url){
+videoURL=url;let v=document.getElementById('previewVideo');v.src=url;v.load();
+v.onloadedmetadata=()=>{videoDuration=v.duration;let sm=parseInt(document.getElementById('splitMin').value);let parts=Math.ceil(videoDuration/(sm*60));document.getElementById('videoInfo').innerText=`✅ ပေါ်ပြီ! | ⏱️ ${fmt(videoDuration)} | ${parts} ပုဒ် ခွဲမယ် 👑`;document.getElementById('convertBox').style.display='none';};
+v.onerror=()=>{document.getElementById('videoInfo').innerText=`⚠️ ဒီ Video က H.265 ဖြစ်လို့ တိုက်ရိုက် မရဘူး - အောက်က Convert နှိပ်ပါ!`;document.getElementById('convertBox').style.display='block';};
+}
+document.getElementById('videoFile').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;currentFile=f;document.getElementById('videoInfo').innerText=`📁 ${f.name} | ${(f.size/1024/1024).toFixed(1)} MB | ဖွင့်နေတယ်...`;setupVideo(URL.createObjectURL(f));});
+async function convertVideo(){
+if(!currentFile) return;
+let btn=document.getElementById('convertBtn');btn.innerText='⏳ ပြောင်းနေတယ်... စောင့်ပါ (1-3 မိနစ်)';btn.disabled=true;
+document.getElementById('convertText').innerText='FFmpeg ကို ဖွင့်နေတယ်...';
+try{
+const { createFFmpeg, fetchFile } = FFmpeg;
+let ffmpeg=createFFmpeg({log:true});
+ffmpeg.setProgress(({ratio})=>{let p=Math.round(ratio*100);document.getElementById('convertBar').style.width=p+'%';document.getElementById('convertText').innerText=p+'% ပြောင်းနေတယ်...';});
+if(!ffmpegLoaded){await ffmpeg.load();ffmpegLoaded=true;}
+ffmpeg.FS('writeFile','input.mp4',await fetchFile(currentFile));
+document.getElementById('convertText').innerText='H.264 ကို ပြောင်းနေတယ်...';
+await ffmpeg.run('-i','input.mp4','-c:v','libx264','-preset','ultrafast','-c:a','aac','output.mp4');
+let data=ffmpeg.FS('readFile','output.mp4');
+let blob=new Blob([data.buffer],{type:'video/mp4'});
+let url=URL.createObjectURL(blob);
+document.getElementById('convertText').innerText='✅ ပြောင်းပြီးပြီ!';
+setupVideo(url);
+alert('✅ ပြောင်းပြီးပြီ ချစ်လေး! Video ပေါ်လာပြီ! အခု ခွဲလို့ရပြီ!');
+}catch(err){alert('❌ Convert လုပ်လို့ မရဘူး - Internet ဖွင့်ထားလား စစ်ပါ!');btn.innerText='🔄 ထပ်ကြိုးစားပါ';btn.disabled=false;}
+}
+document.getElementById('myLogoFile').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;myLogoURL=URL.createObjectURL(f);myLogoImg=new Image();myLogoImg.src=myLogoURL;let img=document.getElementById('myLogoPreview');img.src=myLogoURL;img.style.display='block';updateOverlay();});
+document.getElementById('logoText').addEventListener('input',updateOverlay);
+document.getElementById('logoSize').addEventListener('change',updateOverlay);
+function getLogoRect(w,h){let s=document.getElementById('logoSize').value;let lw=s==='small'?w*0.18:s==='large'?w*0.32:w*0.24;let lh=lw*0.35;if(selectedLogo==='top-right')return{x:w-lw-12,y:12,w:lw,h:lh};if(selectedLogo==='top-left')return{x:12,y:12,w:lw,h:lh};if(selectedLogo==='bottom-right')return{x:w-lw-12,y:h-lh-12,w:lw,h:lh};return{x:12,y:h-lh-12,w:lw,h:lh};}
+async function startSplit(){if(!videoURL||!videoDuration){alert('Video အရင် တင်ပြီး Convert လုပ်ပါ!');return;}let title=document.getElementById('titleInput').value.trim()||'AMT Movie';let sm=parseInt(document.getElementById('splitMin').value);let total=Math.ceil(videoDuration/(sm*60));splitParts=[];document.getElementById('resultBox').style.display='block';document.getElementById('totalCount').innerText=total;document.getElementById('totalTime').innerText='Total '+fmt(videoDuration)+' | '+sm+' min / part';document.getElementById('partsList').innerHTML='';document.getElementById('resultBox').scrollIntoView({behavior:'smooth'});let posTxt=selectedLogo==='top-right'?'အပေါ် ညာဘက်':selectedLogo==='top-left'?'အပေါ် ဘယ်ဘက်':selectedLogo==='bottom-right'?'အောက် ညာဘက်':'အောက် ဘယ်ဘက်';for(let i=0;i<total;i++){let st=i*sm*60;let en=Math.min((i+1)*sm*60,videoDuration);let dur=en-st;let isLast=(i===total-1);let durTxt=isLast&&dur<sm*60?`⏱️ ${fmt(dur)} - နောက်ဆုံး အပိုင်း`:`⏱️ ${fmt(dur)}`;splitParts.push({index:i+1,start:st,end:en,title,dur});let d=document.createElement('div');d.className='part';d.innerHTML=`<div class="part-info"><b>🎬 Part ${i+1} / ${total}</b><br><small>${fmt(st)} - ${fmt(en)} | ${durTxt}</small><br><small>👑 AMT Logo (${posTxt}) ✅ | ${title}</small></div><button class="btn-green" style="width:110px" id="dlBtn${i+1}" onclick="downloadPart(${i+1})">⬇️ Download</button>`;document.getElementById('partsList').appendChild(d);let pct=Math.round((i+1)/total*100);document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressText').innerText=pct+'% - ပြီးပြီ!';await new Promise(r=>setTimeout(r,200));}}
+async function downloadPart(n){let part=splitParts.find(p=>p.index===n);if(!part)return;let btn=document.getElementById('dlBtn'+n);btn.innerText='⏳ Record...';btn.disabled=true;let v=document.getElementById('previewVideo');let c=document.getElementById('recordCanvas');let ctx=c.getContext('2d');c.width=v.videoWidth||1280;c.height=v.videoHeight||720;c.style.display='block';v.style.display='none';v.currentTime=part.start;await new Promise(r=>{v.onseeked=r;});let iv=setInterval(()=>{ctx.drawImage(v,0,0,c.width,c.height);let lt=document.getElementById('logoText').value.trim()||'AMT';let rect=getLogoRect(c.width,c.height);ctx.fillStyle='#000';ctx.fillRect(rect.x,rect.y,rect.w,rect.h);if(myLogoImg&&myLogoImg.complete){ctx.drawImage(myLogoImg,rect.x,rect.y,rect.w,rect.h);}else{ctx.fillStyle='#FFD700';ctx.fillRect(rect.x,rect.y,rect.w,rect.h);ctx.fillStyle='#000';ctx.font='bold '+Math.floor(rect.h*0.5)+'px sans-serif';ctx.textAlign='center';ctx.fillText(lt,rect.x+rect.w/2,rect.y+rect.h*0.65);}ctx.fillStyle='rgba(0,0,0,0.65)';ctx.fillRect(14,c.height-58,260,44);ctx.fillStyle='#FFD700';ctx.font='bold 26px sans-serif';ctx.textAlign='left';ctx.fillText('AMT - Part '+part.index,24,c.height-28);},40);let stream=c.captureStream(30);let rec=new MediaRecorder(stream,{mimeType:'video/webm'});let chunks=[];rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};rec.onstop=()=>{clearInterval(iv);v.pause();c.style.display='none';v.style.display='block';let blob=new Blob(chunks,{type:'video/webm'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download=`${part.title} - Part ${part.index}.webm`;a.click();btn.innerText='✅ ပြီးပြီ!';setTimeout(()=>{btn.innerText='⬇️ Download';btn.disabled=false;},2000);alert(`✅ Part ${part.index} Download ကျပြီ! (${fmt(part.dur)})`);};rec.start();v.play();let dur=(part.end-part.start)*1000;setTimeout(()=>{if(rec.state!=='inactive')rec.stop();},dur);}
+</script>
+</body>
+</html>
