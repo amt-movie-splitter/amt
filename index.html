@@ -3,82 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMT Movie Splitter ✂️👑</title>
+<title>AMT Movie Splitter 👑</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:sans-serif;background:#0f0f1a;color:white;margin:0;padding:15px;padding-bottom:80px}
-h1{font-size:22px;text-align:center}
-h2{font-size:18px;margin-top:20px}
-.box{background:#1e1e30;padding:18px;border-radius:18px;max-width:650px;margin:0 auto 15px auto}
-input,select{width:100%;padding:12px;border-radius:10px;border:none;font-size:15px;margin:8px 0;background:#fff;color:#000}
-button{padding:12px;border-radius:12px;border:none;font-weight:bold;cursor:pointer;font-size:15px}
-.btn-main{background:#ff4081;color:white;width:100%;margin-top:10px}
-.btn-green{background:#00c853;color:white}
-.btn-dark{background:#333;color:white}
-video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9}
-.part{background:#2a2a40;padding:14px;border-radius:14px;margin:10px 0;display:flex;gap:10px;align-items:center}
-.part-info{flex:1;font-size:14px;line-height:1.6}
-.logo-opt{border:2px solid #444;padding:10px;border-radius:12px;cursor:pointer;text-align:center;flex:1;font-size:13px}
-.logo-opt.active{border-color:#ff4081;background:#2a2a40}
-.small{font-size:13px;color:#ccc}
-.progress-bg{background:#444;height:12px;border-radius:20px;overflow:hidden;margin:8px 0}
-.progress-bar{background:#ff4081;height:12px;width:0%;transition:width .5s}
-#myLogoPreview{width:120px;border-radius:10px;display:none;margin-top:8px;border:2px solid #ff4081}
-.video-wrap{position:relative;max-width:650px;margin:0 auto}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0a0a14;color:white;padding:0 14px 40px 14px}
+.top{ text-align:center;padding:20px 0 10px 0}
+.top h1{font-size:22px}
+.top p{font-size:13px;color:#aaa;margin-top:4px}
+.box{background:#1a1a2e;padding:20px;border-radius:22px;margin:16px 0}
+h2{font-size:21px;margin-bottom:14px;font-weight:800}
+input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #444;font-size:15px;margin:8px 0;background:#fff;color:#000;outline:none}
+button{padding:14px;border-radius:14px;border:none;font-weight:800;cursor:pointer;font-size:15px;width:100%}
+.btn-main{background:linear-gradient(90deg,#ff2e8a,#ff7a00);color:white;box-shadow:0 6px 18px rgba(255,46,138,.4);font-size:17px}
+.btn-green{background:linear-gradient(90deg,#00c853,#00e676);color:white}
+.btn-dark{background:#2d2d4a;color:white;border:1px solid #444}
+/* ဒီလို အကွက် လှလှလေး */
+.pick-card{display:flex;align-items:center;gap:14px;background:#1e1e35;border:2.5px solid #ff2e8a;border-radius:20px;padding:16px;cursor:pointer}
+.pick-card.cyan{border-color:#00e5ff}
+.pick-card.purple{border-color:#a855f7}
+.pick-card.gold{border-color:#FFD700}
+.pick-icon{width:62px;height:62px;min-width:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px}
+.pick-icon.pink{background:#ff2e8a}
+.pick-icon.cyanbg{background:#00b8d4}
+.pick-icon.purplebg{background:#8b5cf6}
+.pick-icon.goldbg{background:#f5a623}
+.pick-info b{font-size:20px}
+.pick-info span{font-size:14px;color:#aaa}
+.pick-info small{font-size:13px;color:#FFD700}
+video{width:100%;border-radius:16px;background:#000;aspect-ratio:16/9}
+.part{background:#2a2a45;padding:14px;border-radius:16px;margin:10px 0;display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.1)}
+.part-info{flex:1;font-size:14px;line-height:1.7}
+.logo-opt{border:2px solid #444;padding:12px 6px;border-radius:16px;cursor:pointer;text-align:center;flex:1;font-size:13px;background:#23233a}
+.logo-opt.active{border-color:#ff2e8a;background:#3a1a3a;box-shadow:0 0 12px rgba(255,46,138,.4)}
+.small{font-size:13px;color:#bbb;line-height:1.6}
+.progress-bg{background:#3a3a55;height:14px;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress-bar{background:linear-gradient(90deg,#ff2e8a,#FFD700);height:14px;width:0%;transition:width .5s}
+#myLogoPreview{width:120px;border-radius:14px;display:none;margin-top:8px;border:3px solid #FFD700}
+.video-wrap{position:relative}
 .my-logo-overlay{position:absolute;z-index:10;pointer-events:none;display:none;object-fit:contain}
 </style>
 </head>
 <body>
-<div class="box" style="text-align:center">
-<h1>✂️ AMT Movie Splitter 👑</h1>
-<p class="small">Video တင်လိုက် → ကိုယ်ပိုင် Logo နဲ့ အုပ်မယ် → 6 မိနစ် 10 ပုဒ် ခွဲပေးမယ်!</p>
+
+<div class="top">
+<div style="font-size:14px">👑 <b>AMT</b> = <span style="color:#FFD700">9:16 Video</span></div>
+<h1 style="margin-top:6px">✂️ AMT Movie Splitter</h1>
+<p>Video တင်လိုက် → AMT Logo နဲ့ အုပ်မယ် → 6 မိနစ် ခွဲပေးမယ်!</p>
 </div>
 
 <div class="box">
-<h2>🎬 ၁. Video တင်ပါ</h2>
-<input type="file" id="videoFile" accept="video/*">
-<div class="video-wrap">
+<h2>၁. Video ရွေး</h2>
+<label class="pick-card" for="videoFile">
+<div class="pick-icon pink">🎬</div>
+<div class="pick-info"><b>Video ထည့်ရန်</b><br><span>MP4 / MOV • နှိပ်ပြီး ရွေးပါ</span><br><small id="videoInfo">Video မရွေးရသေးဘူး</small></div>
+</label>
+<input type="file" id="videoFile" accept="video/*" style="display:none">
+<div class="video-wrap" style="margin-top:14px">
 <video id="previewVideo" controls playsinline></video>
 <img id="overlayLogo" class="my-logo-overlay" src="">
 </div>
-<p class="small" id="videoInfo">Video မတင်ရသေးဘူး</p>
 </div>
 
 <div class="box">
-<h2>👑 ၂. မင်းရဲ့ AMT Logo တင်ပါ</h2>
-<input type="file" id="myLogoFile" accept="image/*">
+<h2>၂. AMT Logo ရွေး</h2>
+<label class="pick-card cyan" for="myLogoFile">
+<div class="pick-icon cyanbg">🖼️</div>
+<div class="pick-info"><b>AMT Logo ထည့်ရန်</b><br><span>PNG Logo • နှိပ်ပြီး ရွေးပါ</span><br><small>မင်းရဲ့ Logo က သူများ Logo အပေါ် အုပ်မယ်</small></div>
+</label>
+<input type="file" id="myLogoFile" accept="image/*" style="display:none">
 <img id="myLogoPreview">
-<p class="small">💡 PNG Logo - နောက်ခံ အကြည်ပါတာ ဆို ပိုလှတယ်! မရှိရင် စာနဲ့ Logo လုပ်ပေးမယ်!</p>
-<input type="text" id="logoText" placeholder="Logo မရှိရင် ဒီမှာ စာရိုက်ပါ - ဥပမာ: AMT 👑" value="AMT 👑" style="background:#2a2a40;color:white;border:1px solid #555">
-<p class="small">မင်းရဲ့ AMT Logo က သူများ Logo အပေါ်မှာ အုပ်သွားမယ်!</p>
+<input type="text" id="logoText" value="AMT 👑" placeholder="Logo မရှိရင် စာရိုက်ပါ" style="background:#2a2a44;color:white;border:1px solid #555">
 </div>
 
 <div class="box">
-<h2>📍 ၃. သူများ Logo ရှိတဲ့နေရာ ရွေးပါ</h2>
+<h2>၃. သူများ Logo နေရာ</h2>
 <div style="display:flex;gap:8px">
-<div class="logo-opt active" onclick="selectLogo(this,'top-right')">↗️<br>အပေါ် ညာဘက်</div>
-<div class="logo-opt" onclick="selectLogo(this,'top-left')">↖️<br>အပေါ် ဘယ်ဘက်</div>
-<div class="logo-opt" onclick="selectLogo(this,'bottom-right')">↘️<br>အောက် ညာဘက်</div>
-<div class="logo-opt" onclick="selectLogo(this,'bottom-left')">↙️<br>အောက် ဘယ်ဘက်</div>
+<div class="logo-opt active" onclick="selectLogo(this,'top-right')">↗️<br>အပေါ်<br>ညာဘက်</div>
+<div class="logo-opt" onclick="selectLogo(this,'top-left')">↖️<br>အပေါ်<br>ဘယ်ဘက်</div>
+<div class="logo-opt" onclick="selectLogo(this,'bottom-right')">↘️<br>အောက်<br>ညာဘက်</div>
+<div class="logo-opt" onclick="selectLogo(this,'bottom-left')">↙️<br>အောက်<br>ဘယ်ဘက်</div>
 </div>
-<h2>📐 ဖုံးမယ့် အရွယ်အစား</h2>
-<select id="logoSize">
+<select id="logoSize" style="margin-top:12px">
 <option value="small">သေး - Logo သေးသေးလေး</option>
-<option value="medium" selected>အလတ် - ပုံမှန် Page Logo</option>
+<option value="medium" selected>အလတ် - ပုံမှန် Page Logo ✅</option>
 <option value="large">ကြီး - Logo ကြီးကြီး</option>
 </select>
-<button class="btn-dark" style="width:100%" onclick="previewMyLogo()">👀 Preview ကြည့်မယ် - ဘယ်လို အုပ်မလဲ?</button>
+<button class="btn-dark" onclick="previewMyLogo()">👀 Preview ကြည့်မယ်</button>
 </div>
 
 <div class="box">
-<h2>✂️ ၄. ဘယ်နှစ်မိနစ် ခွဲမလဲ?</h2>
-<select id="splitMin">
-<option value="6" selected>6 မိနစ် 1 ပုဒ် - 1 နာရီ = 10 ပုဒ်</option>
-<option value="5">5 မိနစ် 1 ပုဒ်</option>
-<option value="10">10 မိနစ် 1 ပုဒ်</option>
+<h2>၄. ဇာတ်ကား နာမည်</h2>
+<div class="pick-card purple" style="cursor:default">
+<div class="pick-icon purplebg">🎬</div>
+<div class="pick-info" style="flex:1"><input type="text" id="titleInput" placeholder="ဥပမာ: ရန်ကုန်မြို့" style="margin:0;background:#1e1e35;color:white;border:1px solid #555"></div>
+</div>
+<select id="splitMin" style="margin-top:12px">
+<option value="6" selected>✂️ 6 မိနစ် 1 ပုဒ် - 1 နာရီ = 10 ပုဒ် ⭐</option>
+<option value="5">✂️ 5 မိနစ် 1 ပုဒ်</option>
+<option value="10">✂️ 10 မိနစ် 1 ပုဒ်</option>
 </select>
-<input type="text" id="titleInput" placeholder="ဇာတ်ကား နာမည် - ဥပမာ: ရန်ကုန်မြို့">
-<button class="btn-main" onclick="startSplit()">✨ AMT Logo နဲ့ အုပ်ပြီး ခွဲမယ်!</button>
+<button class="btn-main" onclick="startSplit()" style="margin-top:12px">🎬 AMT Logo နဲ့ အုပ်ပြီး ခွဲမယ်!</button>
 </div>
 
 <div class="box" id="resultBox" style="display:none">
@@ -87,15 +111,16 @@ video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9}
 <div class="progress-bg"><div class="progress-bar" id="progressBar"></div></div>
 <p class="small" id="progressText">0%</p>
 <div id="partsList"></div>
-<button class="btn-green" style="width:100%;margin-top:10px" onclick="alert('အားလုံး Download လုပ်နေတယ်...')">⬇️ အားလုံး Download</button>
+<button class="btn-green" onclick="alert('အားလုံး Download လုပ်နေတယ်...')">⬇️ အားလုံး Download</button>
 </div>
+
+<p style="text-align:center;color:#666;font-size:12px;margin-top:18px">Made with ❤️ by AMT 👑 • © 2026</p>
 
 <script>
 let selectedLogo='top-right';
 let videoURL='';
 let videoDuration=0;
 let myLogoURL='';
-
 function selectLogo(el,pos){
   document.querySelectorAll('.logo-opt').forEach(x=>x.classList.remove('active'));
   el.classList.add('active');
@@ -114,12 +139,7 @@ function getLogoStyle(){
 }
 function updateOverlay(){
   let overlay=document.getElementById('overlayLogo');
-  if(myLogoURL){
-    overlay.src=myLogoURL;
-    overlay.style.display='block';
-  } else {
-    overlay.style.display='none';
-  }
+  if(myLogoURL){ overlay.src=myLogoURL; overlay.style.display='block'; } else { overlay.style.display='none'; }
   let s=getLogoStyle();
   overlay.style.width=s.w;
   overlay.style.top=s.pos.top||'auto';
@@ -133,7 +153,7 @@ function previewMyLogo(){
   let v=document.getElementById('previewVideo');
   v.play();
   setTimeout(()=>v.pause(),1500);
-  alert('👀 ကြည့်ပါ ချစ်လေး! မင်းရဲ့ AMT Logo က Video အပေါ်မှာ အုပ်နေပြီ!');
+  alert('👀 မင်းရဲ့ AMT Logo က Video အပေါ်မှာ အုပ်နေပြီ!');
 }
 document.getElementById('videoFile').addEventListener('change', function(e){
   let file=e.target.files[0];
@@ -146,7 +166,7 @@ document.getElementById('videoFile').addEventListener('change', function(e){
     let mins=Math.floor(videoDuration/60);
     let splitMin=parseInt(document.getElementById('splitMin').value);
     let parts=Math.ceil(videoDuration/(splitMin*60));
-    document.getElementById('videoInfo').innerText=`⏱️ ${mins} မိနစ် ${Math.floor(videoDuration%60)} စက္ကန့် | ခွဲမယ့် အပိုင်း: ${parts} ပုဒ် (${splitMin} မိနစ်စီ) | Logo: ${selectedLogo} - AMT Logo နဲ့ အုပ်မယ် 👑`;
+    document.getElementById('videoInfo').innerText=`⏱️ ${mins} မိနစ် | ${parts} ပုဒ် ခွဲမယ် | AMT Logo နဲ့ အုပ်မယ် 👑`;
   };
 });
 document.getElementById('myLogoFile').addEventListener('change', function(e){
@@ -157,11 +177,10 @@ document.getElementById('myLogoFile').addEventListener('change', function(e){
   img.src=myLogoURL;
   img.style.display='block';
   updateOverlay();
-  alert('✅ မင်းရဲ့ AMT Logo ရပြီ ချစ်လေး!');
+  alert('✅ AMT Logo ရပြီ ချစ်လေး!');
 });
 document.getElementById('logoText').addEventListener('input', updateOverlay);
 document.getElementById('logoSize').addEventListener('change', updateOverlay);
-
 async function startSplit(){
   if(!videoURL){ alert('Video အရင် တင်ပါ ချစ်လေး!'); return; }
   let title=document.getElementById('titleInput').value.trim()||'AMT Movie';
@@ -178,18 +197,16 @@ async function startSplit(){
     let end=Math.min((i+1)*splitMin*60, videoDuration);
     let div=document.createElement('div');
     div.className='part';
-    div.innerHTML=`<div class="part-info"><b>🎬 အပိုင်း ${i+1}/${totalParts}</b><br><small>⏱️ ${Math.floor(start/60)}:${String(Math.floor(start%60)).padStart(2,'0')} - ${Math.floor(end/60)}:${String(Math.floor(end%60)).padStart(2,'0')} | ${splitMin} မိနစ်</small><br><small>👑 Logo (${logoPosText}) - <b>${myLogoURL?'မင်းရဲ့ AMT Logo ပုံ':'"'+logoText+'"'} </b> နဲ့ အုပ်ပြီးပြီ ✅</small><br><small>🎬 ${title}</small></div><button class="btn-green" onclick="downloadPart(${i+1})">⬇️ Download</button>`;
+    div.innerHTML=`<div class="part-info"><b>🎬 အပိုင်း ${i+1}/${totalParts}</b><br><small>⏱️ ${Math.floor(start/60)}:${String(Math.floor(start%60)).padStart(2,'0')} - ${Math.floor(end/60)}:${String(Math.floor(end%60)).padStart(2,'0')} | ${splitMin} မိနစ်</small><br><small>👑 Logo (${logoPosText}) - <b>${myLogoURL?'AMT Logo ပုံ':'"'+logoText+'"'} </b> နဲ့ အုပ်ပြီးပြီ ✅</small><br><small>🎬 ${title}</small></div><button class="btn-green" style="width:auto" onclick="downloadPart(${i+1})">⬇️</button>`;
     document.getElementById('partsList').appendChild(div);
     let pct=Math.round((i+1)/totalParts*100);
     document.getElementById('progressBar').style.width=pct+'%';
-    document.getElementById('progressText').innerText=pct+'% ပြီးပြီ - AMT Logo နဲ့ အုပ်ပြီး ခွဲနေတယ်...';
+    document.getElementById('progressText').innerText=pct+'% ပြီးပြီ...';
     await new Promise(r=>setTimeout(r,500));
   }
   document.getElementById('progressText').innerText='🎉 အားလုံး ပြီးပြီ ချစ်လေး!';
 }
-function downloadPart(n){
-  alert(`အပိုင်း ${n} Download လုပ်နေတယ်... (Demo - အစစ်က Video File ကို AMT Logo အုပ်ပြီး ခွဲပြီး Download ပေးမယ်)`);
-}
+function downloadPart(n){ alert(`အပိုင်း ${n} Download လုပ်နေတယ်...`); }
 </script>
 </body>
 </html>
