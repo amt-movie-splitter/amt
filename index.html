@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMT Movie Splitter</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f0f0f;color:white;text-align:center;padding:20px}
+h1{color:#ffcc00;font-size:28px}
+.box{background:#1e1e1e;padding:20px;border-radius:15px;max-width:500px;margin:20px auto}
+input{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+.row{display:flex;gap:10px}
+.row input{flex:1}
+button{background:#ffcc00;color:black;border:none;padding:14px 20px;border-radius:10px;font-size:18px;font-weight:bold;width:100%;margin-top:10px}
+button:active{transform:scale(0.98)}
+#status{margin-top:15px;color:#00ff88;white-space:pre-wrap}
+video{width:100%;margin-top:15px;border-radius:10px;display:none}
+a{color:#ffcc00}
+</style>
+</head>
+<body>
+<h1>🎬 AMT Movie Splitter</h1>
+<p>YouTube Movie ကို အပိုင်းလေးတွေ ခွဲမယ်</p>
+<div class="box">
+<input id="url" placeholder="YouTube Link ထည့်ပါ...">
+<div class="row">
+<input id="start" placeholder="စ - ဥပမာ 00:00:10">
+<input id="end" placeholder="ဆုံး - ဥပမာ 00:01:00">
+</div>
+<button onclick="split()">✂️ SPLIT လုပ်မယ်</button>
+<div id="status"></div>
+<video id="vid" controls></video>
+</div>
+<script>
+const SERVER="https://amt-server-pjxw.onrender.com";
+async function split(){
+let url=document.getElementById('url').value;
+let start=document.getElementById('start').value;
+let end=document.getElementById('end').value;
+let st=document.getElementById('status');
+if(!url){st.innerText="Link အရင် ထည့်ပါနော်!";return;}
+st.innerText="⏳ ခွဲနေတယ်... ခဏစောင့်ပါနော်... (1-2 မိနစ်)";
+try{
+let res=await fetch(SERVER+"/split",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url,start,end})});
+let data=await res.json();
+if(data.url){
+st.innerText="✅ အောင်မြင်ပြီ!";
+let v=document.getElementById('vid');
+v.src=SERVER+data.url; v.style.display="block";
+}else if(data.video){
+st.innerText="✅ အောင်မြင်ပြီ!";
+let v=document.getElementById('vid');
+v.src=data.video; v.style.display="block";
+}else{
+st.innerText="✅ ပြီးပြီ! \n"+JSON.stringify(data);
+}
+}catch(e){
+st.innerText="❌ Error: "+e.message+"\nServer နိုးနေလား ခဏစောင့်ပြီး ပြန်နှိပ်ပါ";
+}
+}
+</script>
+</body>
+</html>
