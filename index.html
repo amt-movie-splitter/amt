@@ -11,12 +11,10 @@ h1{color:#ffcc00;font-size:28px}
 input{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
 select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
 button{background:#ffcc00;color:black;border:none;padding:14px 20px;border-radius:10px;font-size:18px;font-weight:bold;width:100%;margin-top:10px}
-button:active{transform:scale(0.98)}
 #status{margin-top:15px;color:#00ff88;white-space:pre-wrap}
 #preview{display:none;margin-top:15px}
-#preview iframe{width:100%;height:250px;border-radius:10px;border:none}
+#preview img{width:100%;border-radius:10px}
 .part{background:#2a2a2a;padding:12px;margin:10px 0;border-radius:10px;text-align:left}
-.part b{font-size:16px}
 .dl{display:block;background:#ffcc00;color:black;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px}
 video{width:100%;margin-top:8px;border-radius:10px}
 </style>
@@ -25,41 +23,47 @@ video{width:100%;margin-top:8px;border-radius:10px}
 <h1>🎬 AMT Movie Splitter</h1>
 <p>YouTube Movie ကို အပိုင်းလေးတွေ ခွဲမယ်</p>
 <div class="box">
-<input id="url" placeholder="YouTube Link ထည့်ပါ..." oninput="showVideo()">
-<div id="preview"><iframe id="yt" allowfullscreen></iframe></div>
+<input id="url" placeholder="YouTube Link ထည့်ပါ...">
+<div id="preview"><img id="thumb"><p>✅ Video တွေ့ပြီ!</p></div>
 <select id="mins">
 <option value="5">5 မိနစ် တစ်ပိုင်း ခွဲမယ်</option>
 <option value="6" selected>6 မိနစ် တစ်ပိုင်း ခွဲမယ်</option>
 </select>
-<button id="createBtn" onclick="split()" style="display:none">✨ စတင်ဖန်တီးရန်</button>
+<button onclick="split()">✨ စတင်ဖန်တီးရန်</button>
 <div id="status"></div>
 <div id="list"></div>
 </div>
 <script>
 const SERVER="https://amt-server-pjxw.onrender.com";
+let input=document.getElementById('url');
+input.addEventListener('input',showVideo);
+input.addEventListener('paste',function(){setTimeout(showVideo,200)});
 function getId(u){
-let m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-return m?m[1]:null;
+let m=u.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+if(m) return m[1];
+let m2=u.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+if(m2) return m2[1];
+let m3=u.match(/shorts\/([A-Za-z0-9_-]{11})/);
+if(m3) return m3[1];
+return null;
 }
 function showVideo(){
-let url=document.getElementById('url').value;
+let url=input.value.trim();
 let id=getId(url);
 if(id){
 document.getElementById('preview').style.display="block";
-document.getElementById('yt').src="https://www.youtube.com/embed/"+id;
-document.getElementById('createBtn').style.display="block";
-document.getElementById('status').innerText="✅ Video တွေ့ပြီ! အောက်က ခလုတ် နှိပ်ပါ!";
+document.getElementById('thumb').src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
 }else{
 document.getElementById('preview').style.display="none";
-document.getElementById('createBtn').style.display="none";
 }
 }
 async function split(){
-let url=document.getElementById('url').value;
+let url=input.value.trim();
 let splitMinutes=document.getElementById('mins').value;
 let st=document.getElementById('status');
 let list=document.getElementById('list');
 list.innerHTML="";
+if(!url){st.innerText="Link အရင် ထည့်ပါနော်!";return;}
 st.innerText="⏳ ဖန်တီးနေတယ်... ခဏစောင့်ပါနော်... (2-5 မိနစ်ကြာမယ်)";
 try{
 let res=await fetch(SERVER+"/split",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url,splitMinutes:Number(splitMinutes)})});
@@ -69,7 +73,7 @@ st.innerText="✅ အောင်မြင်ပြီ! စုစုပေါင
 data.parts.forEach(p=>{
 let d=document.createElement('div');
 d.className='part';
-d.innerHTML="<b>Part "+p.index+" - "+p.start+" to "+p.end+" ("+p.duration+" စက္ကန့်)</b><video controls src='"+SERVER+p.url+"'></video><a class='dl' href='"+SERVER+p.url+"' download>⬇️ Part "+p.index+" Download</a>";
+d.innerHTML="<b>Part "+p.index+" - "+p.start+" to "+p.end+"</b><video controls src='"+SERVER+p.url+"'></video><a class='dl' href='"+SERVER+p.url+"' download>⬇️ Part "+p.index+" Download</a>";
 list.appendChild(d);
 });
 }catch(e){
