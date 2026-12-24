@@ -9,11 +9,15 @@ body{margin:0;font-family:sans-serif;background:#0f0f0f;color:white;text-align:c
 h1{color:#ffcc00;font-size:28px}
 .box{background:#1e1e1e;padding:20px;border-radius:15px;max-width:500px;margin:20px auto}
 input{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
 button{background:#ffcc00;color:black;border:none;padding:14px 20px;border-radius:10px;font-size:18px;font-weight:bold;width:100%;margin-top:10px}
 button:active{transform:scale(0.98)}
 #status{margin-top:15px;color:#00ff88;white-space:pre-wrap}
+#preview{display:none;margin-top:15px}
+#preview iframe{width:100%;height:250px;border-radius:10px;border:none}
 .part{background:#2a2a2a;padding:12px;margin:10px 0;border-radius:10px;text-align:left}
-.part a{color:#ffcc00;font-weight:bold}
+.part b{font-size:16px}
+.dl{display:block;background:#ffcc00;color:black;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px}
 video{width:100%;margin-top:8px;border-radius:10px}
 </style>
 </head>
@@ -21,22 +25,42 @@ video{width:100%;margin-top:8px;border-radius:10px}
 <h1>🎬 AMT Movie Splitter</h1>
 <p>YouTube Movie ကို အပိုင်းလေးတွေ ခွဲမယ်</p>
 <div class="box">
-<input id="url" placeholder="YouTube Link ထည့်ပါ...">
-<input id="mins" type="number" value="6" placeholder="ဘယ်နှစ်မိနစ်တစ်ပိုင်း ခွဲမလဲ? ဥပမာ 6">
-<button onclick="split()">✂️ SPLIT လုပ်မယ်</button>
+<input id="url" placeholder="YouTube Link ထည့်ပါ..." oninput="showVideo()">
+<div id="preview"><iframe id="yt" allowfullscreen></iframe></div>
+<select id="mins">
+<option value="5">5 မိနစ် တစ်ပိုင်း ခွဲမယ်</option>
+<option value="6" selected>6 မိနစ် တစ်ပိုင်း ခွဲမယ်</option>
+</select>
+<button id="createBtn" onclick="split()" style="display:none">✨ စတင်ဖန်တီးရန်</button>
 <div id="status"></div>
 <div id="list"></div>
 </div>
 <script>
 const SERVER="https://amt-server-pjxw.onrender.com";
+function getId(u){
+let m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+return m?m[1]:null;
+}
+function showVideo(){
+let url=document.getElementById('url').value;
+let id=getId(url);
+if(id){
+document.getElementById('preview').style.display="block";
+document.getElementById('yt').src="https://www.youtube.com/embed/"+id;
+document.getElementById('createBtn').style.display="block";
+document.getElementById('status').innerText="✅ Video တွေ့ပြီ! အောက်က ခလုတ် နှိပ်ပါ!";
+}else{
+document.getElementById('preview').style.display="none";
+document.getElementById('createBtn').style.display="none";
+}
+}
 async function split(){
 let url=document.getElementById('url').value;
-let splitMinutes=document.getElementById('mins').value||6;
+let splitMinutes=document.getElementById('mins').value;
 let st=document.getElementById('status');
 let list=document.getElementById('list');
 list.innerHTML="";
-if(!url){st.innerText="Link အရင် ထည့်ပါနော်!";return;}
-st.innerText="⏳ ခွဲနေတယ်... ခဏစောင့်ပါနော်... (Movie အရှည်ပေါ်မူတည်ပြီး 2-5 မိနစ်ကြာမယ်)";
+st.innerText="⏳ ဖန်တီးနေတယ်... ခဏစောင့်ပါနော်... (2-5 မိနစ်ကြာမယ်)";
 try{
 let res=await fetch(SERVER+"/split",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url,splitMinutes:Number(splitMinutes)})});
 let data=await res.json();
@@ -45,11 +69,11 @@ st.innerText="✅ အောင်မြင်ပြီ! စုစုပေါင
 data.parts.forEach(p=>{
 let d=document.createElement('div');
 d.className='part';
-d.innerHTML="<b>Part "+p.index+" - "+p.start+" to "+p.end+"</b><br><a href='"+SERVER+p.url+"' download>⬇️ Download</a><video controls src='"+SERVER+p.url+"'></video>";
+d.innerHTML="<b>Part "+p.index+" - "+p.start+" to "+p.end+" ("+p.duration+" စက္ကန့်)</b><video controls src='"+SERVER+p.url+"'></video><a class='dl' href='"+SERVER+p.url+"' download>⬇️ Part "+p.index+" Download</a>";
 list.appendChild(d);
 });
 }catch(e){
-st.innerText="❌ Error: "+e.message+"\nServer အိပ်နေလား ခဏစောင့်ပြီး ပြန်နှိပ်ပါ";
+st.innerText="❌ Error: "+e.message;
 }
 }
 </script>
