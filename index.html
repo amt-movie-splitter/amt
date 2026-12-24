@@ -6,25 +6,37 @@
 <title>AMT Movie Splitter</title>
 <style>
 body{margin:0;font-family:sans-serif;background:#0f0f0f;color:white;text-align:center;padding:20px}
-h1{color:#ffcc00;font-size:28px}
+h1{color:#ffcc00;font-size:26px}
 .box{background:#1e1e1e;padding:20px;border-radius:15px;max-width:500px;margin:20px auto}
-input{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
-select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+.tab{display:flex;gap:10px}
+.tab button{background:#333;color:white}
+.tab button.active{background:#ffcc00;color:black}
+input,select{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
 button{background:#ffcc00;color:black;border:none;padding:14px 20px;border-radius:10px;font-size:18px;font-weight:bold;width:100%;margin-top:10px}
 #status{margin-top:15px;color:#00ff88;white-space:pre-wrap}
 #preview{display:none;margin-top:15px}
-#preview img{width:100%;border-radius:10px}
+#preview iframe{width:100%;height:260px;border-radius:10px;border:none}
+#preview video{width:100%;border-radius:10px}
 .part{background:#2a2a2a;padding:12px;margin:10px 0;border-radius:10px;text-align:left}
 .dl{display:block;background:#ffcc00;color:black;text-align:center;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px}
-video{width:100%;margin-top:8px;border-radius:10px}
+.part video{width:100%;margin-top:8px;border-radius:10px}
 </style>
 </head>
 <body>
 <h1>🎬 AMT Movie Splitter</h1>
-<p>YouTube Movie ကို အပိုင်းလေးတွေ ခွဲမယ်</p>
 <div class="box">
+<div class="tab">
+<button id="t1" class="active" onclick="showTab(1)">🔗 YouTube Link</button>
+<button id="t2" onclick="showTab(2)">📁 ဖုန်းထဲက Video</button>
+</div>
+<div id="tab1">
 <input id="url" placeholder="YouTube Link ထည့်ပါ...">
-<div id="preview"><img id="thumb"><p>✅ Video တွေ့ပြီ!</p></div>
+<div id="preview"><iframe id="yt" allowfullscreen></iframe></div>
+</div>
+<div id="tab2" style="display:none">
+<input type="file" id="file" accept="video/*" onchange="showFile()">
+<video id="filePreview" controls style="display:none"></video>
+</div>
 <select id="mins">
 <option value="5">5 မိနစ် တစ်ပိုင်း ခွဲမယ်</option>
 <option value="6" selected>6 မိနစ် တစ်ပိုင်း ခွဲမယ်</option>
@@ -35,50 +47,67 @@ video{width:100%;margin-top:8px;border-radius:10px}
 </div>
 <script>
 const SERVER="https://amt-server-pjxw.onrender.com";
-let input=document.getElementById('url');
-input.addEventListener('input',showVideo);
-input.addEventListener('paste',function(){setTimeout(showVideo,200)});
+let mode=1;
+function showTab(n){
+mode=n;
+document.getElementById('t1').className=n==1?'active':'';
+document.getElementById('t2').className=n==2?'active':'';
+document.getElementById('tab1').style.display=n==1?'block':'none';
+document.getElementById('tab2').style.display=n==2?'block':'none';
+}
+let urlInput=document.getElementById('url');
+urlInput.addEventListener('input',showVideo);
+urlInput.addEventListener('paste',()=>setTimeout(showVideo,200));
 function getId(u){
-let m=u.match(/[?&]v=([A-Za-z0-9_-]{11})/);
-if(m) return m[1];
-let m2=u.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
-if(m2) return m2[1];
-let m3=u.match(/shorts\/([A-Za-z0-9_-]{11})/);
-if(m3) return m3[1];
+let m=u.match(/[?&]v=([A-Za-z0-9_-]{11})/); if(m) return m[1];
+let m2=u.match(/youtu\.be\/([A-Za-z0-9_-]{11})/); if(m2) return m2[1];
+let m3=u.match(/shorts\/([A-Za-z0-9_-]{11})/); if(m3) return m3[1];
 return null;
 }
 function showVideo(){
-let url=input.value.trim();
-let id=getId(url);
+let id=getId(urlInput.value.trim());
 if(id){
 document.getElementById('preview').style.display="block";
-document.getElementById('thumb').src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
+document.getElementById('yt').src="https://www.youtube-nocookie.com/embed/"+id;
+document.getElementById('status').innerText="✅ Video တွေ့ပြီ! နှိပ်ပြီး ကြည့်လို့ရပြီ!";
 }else{
 document.getElementById('preview').style.display="none";
 }
 }
+function showFile(){
+let f=document.getElementById('file').files[0];
+if(!f) return;
+let v=document.getElementById('filePreview');
+v.src=URL.createObjectURL(f); v.style.display="block";
+document.getElementById('status').innerText="✅ Video တွေ့ပြီ! "+f.name;
+}
 async function split(){
-let url=input.value.trim();
-let splitMinutes=document.getElementById('mins').value;
+let mins=document.getElementById('mins').value;
 let st=document.getElementById('status');
 let list=document.getElementById('list');
 list.innerHTML="";
-if(!url){st.innerText="Link အရင် ထည့်ပါနော်!";return;}
-st.innerText="⏳ ဖန်တီးနေတယ်... ခဏစောင့်ပါနော်... (2-5 မိနစ်ကြာမယ်)";
+st.innerText="⏳ ဖန်တီးနေတယ်... ခဏစောင့်ပါနော်...";
 try{
-let res=await fetch(SERVER+"/split",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url,splitMinutes:Number(splitMinutes)})});
-let data=await res.json();
+let res,data;
+if(mode==2){
+let f=document.getElementById('file').files[0];
+if(!f){st.innerText="Video File အရင် ရွေးပါနော်!";return;}
+let fd=new FormData(); fd.append('video',f); fd.append('splitMinutes',mins);
+res=await fetch(SERVER+"/split",{method:"POST",body:fd});
+}else{
+let url=urlInput.value.trim();
+if(!url){st.innerText="Link အရင် ထည့်ပါနော်!";return;}
+res=await fetch(SERVER+"/split",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url,splitMinutes:Number(mins)})});
+}
+data=await res.json();
 if(!data.success){st.innerText="❌ "+(data.error||"Error");return;}
-st.innerText="✅ အောင်မြင်ပြီ! စုစုပေါင်း "+data.totalParts+" ပိုင်း ရပြီ!";
+st.innerText="✅ အောင်မြင်ပြီ! စုစုပေါင်း "+data.totalParts+" ပိုင်း ရပြီ!\nဥပမာ 68 မိနစ်ဆို 6 မိနစ် 11 ပုဒ် + 2 မိနစ် 1 ပုဒ်";
 data.parts.forEach(p=>{
-let d=document.createElement('div');
-d.className='part';
-d.innerHTML="<b>Part "+p.index+" - "+p.start+" to "+p.end+"</b><video controls src='"+SERVER+p.url+"'></video><a class='dl' href='"+SERVER+p.url+"' download>⬇️ Part "+p.index+" Download</a>";
+let d=document.createElement('div'); d.className='part';
+d.innerHTML="<b>Part "+p.index+" - "+p.start+" to "+p.end+" ("+p.duration+" စက္ကန့်)</b><video controls src='"+SERVER+p.url+"'></video><a class='dl' href='"+SERVER+p.url+"' download>⬇️ Part "+p.index+" Download</a>";
 list.appendChild(d);
 });
-}catch(e){
-st.innerText="❌ Error: "+e.message;
-}
+}catch(e){st.innerText="❌ Error: "+e.message;}
 }
 </script>
 </body>
