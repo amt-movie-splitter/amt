@@ -13,7 +13,7 @@ select{width:100%;padding:18px;border-radius:14px;background:#111;color:#ccc;bor
 button{width:100%;padding:22px;border:none;border-radius:20px;font-size:21px;font-weight:bold;margin:14px 0;color:#fff}
 #splitBtn{background:linear-gradient(90deg,#00c853,#76ff03)}
 #allBtn{background:linear-gradient(90deg,#1565c0,#2196f3)}
-#allBtn:disabled{opacity:.6}
+#allBtn:disabled,#splitBtn:disabled{opacity:.6}
 #statusEl{font-size:18px;line-height:1.7;word-break:break-all}
 .part{border:2px solid #00e5ff;border-radius:16px;padding:14px;margin:12px 0}
 .part a{display:block;background:#00c853;color:#fff;text-align:center;padding:15px;border-radius:14px;text-decoration:none;font-weight:bold}
@@ -36,42 +36,37 @@ button{width:100%;padding:22px;border:none;border-radius:20px;font-size:21px;fon
 <div id="result"></div>
 <p class="footer">AMT VIDEO SPLITTER<small>Made by Aung Min Thu ❤️</small></p>
 <script>
-var videoFile=null,duration=0,ffmpeg=null,links=[];
+var SERVER="https://amt-server-pjxw.onrender.com";
+var videoFile=null,duration=0,links=[];
 function fmt(s){s=Math.round(s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
 function showCalc(){if(!duration)return;var m=+minSelect.value,sec=m*60,full=Math.floor(duration/sec),rem=Math.round(duration%sec),total=full+(rem>0?1:0);calc.style.display='block';calc.innerHTML="▶️ Video အရှည်: "+fmt(duration)+" ("+Math.floor(duration/60)+" မိနစ် "+Math.round(duration%60)+" စက္ကန့်)<br>✂️ "+m+" မိနစ် x "+full+" ပုဒ်"+(rem>0?" + နောက်ဆုံး: "+fmt(rem):"")+" =<br><b>စုစုပေါင်း: "+total+" ပုဒ် ထွက်မယ်!</b><br><span class='gray'>ဥပမာ: 68 မိနစ် ဆို 6 မိနစ် 11 ပုဒ် + 2 မိနစ် 1 ပုဒ် = 12 ပုဒ်</span>";}
-function pickVideo(i){videoFile=i.files[0];if(!videoFile)return;var mb=(videoFile.size/1048576).toFixed(0);statusEl.textContent="✅ "+videoFile.name+" ("+mb+" MB) ရပြီ";preview.src=URL.createObjectURL(videoFile);preview.style.display='block';preview.onloadedmetadata=function(){duration=preview.duration;showCalc();statusEl.textContent=mb>200?"⚠️ ဖိုင် "+mb+" MB ကြီးလွန်းတယ်၊ ဖုန်း Memory မလောက်နိုင်ဘူး":"အဆင်သင့် ✅ အစိမ်းခလုတ် နှိပ်လို့ရပြီ";};}
-async function downloadAll(){for(var i=0;i<links.length;i++){var a=document.createElement('a');a.href=links[i].url;a.download=links[i].name;a.click();await new Promise(r=>setTimeout(r,800));}}
-</script>
-<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.0/dist/ffmpeg.min.js"></script>
-<script>
-async function splitVideo(){
+function pickVideo(i){videoFile=i.files[0];if(!videoFile)return;statusEl.textContent="✅ "+videoFile.name+" ("+(videoFile.size/1048576).toFixed(0)+" MB) ရပြီ";preview.src=URL.createObjectURL(videoFile);preview.style.display='block';preview.onloadedmetadata=function(){duration=preview.duration;showCalc();statusEl.textContent="အဆင်သင့် ✅ အစိမ်းခလုတ် နှိပ်လို့ရပြီ";};}
+function downloadAll(){links.forEach(function(u,i){setTimeout(function(){var a=document.createElement('a');a.href=u;a.click();},i*1000);});}
+function splitVideo(){
 if(!videoFile){alert("Video အရင် ရွေးပေးဦး 🙏");return;}
-splitBtn.disabled=true;links=[];result.innerHTML="";
-var sec=(+minSelect.value)*60;
-try{
-if(!ffmpeg||!ffmpeg.isLoaded()){
-statusEl.textContent="⏳ ပထမဆုံးအကြိမ် ပြင်ဆင်နေတယ်... 1 မိနစ်စောင့်ပါ... မပိတ်နဲ့!";
-ffmpeg=FFmpeg.createFFmpeg({log:true,corePath:"https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js"});
-ffmpeg.setProgress(function(p){if(p.ratio>0&&p.ratio<=1)statusEl.textContent="⏳ ဖုန်းထဲမှာ ဖြတ်နေတယ်... "+Math.round(p.ratio*100)+"% မပိတ်နဲ့!";});
-await ffmpeg.load();
-}
-statusEl.textContent="⏳ ဖုန်းထဲမှာ ဖြတ်နေတယ်... မပိတ်နဲ့!";
-ffmpeg.FS('writeFile','input.mp4',await FFmpeg.fetchFile(videoFile));
-await ffmpeg.run('-i','input.mp4','-c','copy','-map','0','-segment_time',String(sec),'-f','segment','-reset_timestamps','1','part_%03d.mp4');
-var files=ffmpeg.FS('readdir','/').filter(function(f){return f.indexOf('part_')==0;}).sort();
-if(files.length==0)throw new Error("အပိုင်း မထွက်လာဘူး");
-for(var i=0;i<files.length;i++){
-var data=ffmpeg.FS('readFile',files[i]);
-var blob=new Blob([data.buffer],{type:'video/mp4'}),url=URL.createObjectURL(blob),name="AMT_Part_"+(i+1)+".mp4";
-links.push({url:url,name:name});
-var d=document.createElement('div');d.className='part';
-d.innerHTML="<b>အပိုင်း "+(i+1)+" / "+files.length+"</b> • "+(blob.size/1048576).toFixed(1)+" MB<video controls playsinline src='"+url+"' style='display:block'></video><a href='"+url+"' download='"+name+"'>⬇️ အပိုင်း "+(i+1)+" ဒေါင်းမယ်</a>";
-result.appendChild(d);ffmpeg.FS('unlink',files[i]);
-}
-ffmpeg.FS('unlink','input.mp4');allBtn.disabled=false;
-statusEl.textContent="ရပြီ ✅ "+files.length+" ပုဒ် ဖြတ်ပြီးပြီ";
-result.scrollIntoView({behavior:'smooth'});
-}catch(e){ffmpeg=null;statusEl.innerHTML="❌ မရဘူး ဖြစ်သွားတယ်<br>"+(e&&e.message?e.message:e)+"<br>ဖိုင်ကြီးရင် Memory မလောက်တာပါ";}
+splitBtn.disabled=true;allBtn.disabled=true;links=[];result.innerHTML="";
+statusEl.textContent="⏳ Server နိုးအောင် စောင့်နေတယ်... 50 စက္ကန့်လောက် ကြာနိုင်တယ်";
+var fd=new FormData();fd.append('video',videoFile);fd.append('minutes',minSelect.value);
+var xhr=new XMLHttpRequest();xhr.open('POST',SERVER+'/split');
+xhr.upload.onprogress=function(e){if(e.lengthComputable)statusEl.textContent="⏳ Server ကို ပို့နေတယ်... "+Math.round(e.loaded/e.total*100)+"% မပိတ်နဲ့!";};
+xhr.onload=function(){
 splitBtn.disabled=false;
+try{
+var data=JSON.parse(xhr.responseText);
+if(!data.parts||data.parts.length==0)throw new Error(xhr.responseText);
+data.parts.forEach(function(name,i){
+var url=SERVER+'/download/'+data.job+'/'+name;links.push(url);
+var d=document.createElement('div');d.className='part';
+d.innerHTML="<b>အပိုင်း "+(i+1)+" / "+data.parts.length+"</b><video controls playsinline src='"+url+"' style='display:block'></video><a href='"+url+"'>⬇️ အပိုင်း "+(i+1)+" ဒေါင်းမယ်</a>";
+result.appendChild(d);
+});
+allBtn.disabled=false;
+statusEl.textContent="ရပြီ ✅ "+data.parts.length+" ပုဒ် ဖြတ်ပြီးပြီ";
+result.scrollIntoView({behavior:'smooth'});
+}catch(e){statusEl.innerHTML="❌ Server က ပြန်ပြောတာ:<br>"+xhr.responseText;}
+};
+xhr.onerror=function(){splitBtn.disabled=false;statusEl.textContent="❌ Server နဲ့ ချိတ်မရဘူး၊ ခဏစောင့်ပြီး ထပ်နှိပ်ကြည့်";};
+xhr.send(fd);
+setTimeout(function(){if(splitBtn.disabled)statusEl.textContent="⏳ Server မှာ ဖြတ်နေတယ်... မပိတ်နဲ့!";},3000);
 }
 </script></body></html>
