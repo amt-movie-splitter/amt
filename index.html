@@ -1,47 +1,42 @@
 <!DOCTYPE html>
-<html lang="my">
-<head>
+<html lang="my"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AMT Video Splitter - Aung Min Thu</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b0b18;color:#fff;font-family:Arial;text-align:center;padding:16px}
-h1{font-size:28px} h1 span{color:#ff4081}
-.card{background:#1a1a2e;padding:18px;border-radius:22px;max-width:520px;margin:14px auto}
-.box{display:flex;align-items:center;gap:14px;background:#23233d;border:2px solid #ff4081;border-radius:16px;padding:14px;margin:10px 0;cursor:pointer;text-align:left}
-.ic{width:56px;height:56px;min-width:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:#ff4081}
-.box b{font-size:19px;display:block}
-.box span{font-size:13px;color:#bbb}
-.fn{font-size:12px;color:#ffe082;margin-top:4px;word-break:break-all}
-input[type=file]{display:none}
-select,input[type=number]{width:100%;padding:13px;margin:10px 0;border-radius:12px;border:1px solid #444;background:#23233d;color:#fff;font-size:16px;text-align:center}
-button{width:100%;padding:15px;margin:8px 0;border-radius:14px;border:none;font-size:17px;font-weight:bold;cursor:pointer}
-#splitBtn{background:linear-gradient(90deg,#ff4081,#ff9100);color:#fff}
-#splitBtn:disabled{background:#555;color:#bbb}
-#status{color:#ffeb3b;margin:12px;line-height:1.6}
-video{width:100%;border-radius:16px;display:none;margin:10px 0;background:#000}
-.part{background:#23233d;border:2px solid #00e5ff;border-radius:16px;padding:14px;margin:10px 0;text-align:left}
-.part a{display:block;background:#00c853;color:#fff;text-decoration:none;text-align:center;padding:13px;border-radius:12px;font-weight:bold;margin-top:10px}
-.footer{color:#ff4081;font-size:19px;font-weight:bold;margin-top:22px}
-.footer small{display:block;color:#888;font-size:13px;font-weight:normal}
-</style>
-</head>
-<body>
-<h1>✂️ <span>AUNG MIN THU</span><br>Video Splitter AI</h1>
-<p>⚡ Server မလိုဘူး • ဖုန်းထဲမှာတင် အမြန်ဖြတ်မယ်</p>
-
+body{margin:0;background:#111;color:#fff;font-family:Arial;padding:16px;text-align:center}
+h1{font-size:26px}h1 span{color:#ff4081}
+.card{background:#1c1c1c;padding:18px;border-radius:20px;max-width:520px;margin:14px auto;text-align:left}
+.box{display:flex;gap:14px;align-items:center;background:#23233d;border:2px solid #ff4081;border-radius:16px;padding:14px;cursor:pointer}
+.ic{width:56px;height:56px;min-width:56px;border-radius:50%;background:#ff4081;display:flex;align-items:center;justify-content:center;font-size:28px}
+.fn{color:#ffe082;font-size:12px;margin-top:4px;word-break:break-all}
+video{width:100%;border-radius:14px;display:none;margin:12px 0;background:#000}
+.calc{border:2px dashed #ff9800;border-radius:16px;padding:16px;margin:14px 0;color:#ffb300;line-height:1.9;display:none}
+.calc .gray{color:#aaa;font-size:14px}
+select{width:100%;padding:14px;border-radius:12px;background:#222;color:#fff;border:1px solid #444;font-size:16px;margin:10px 0}
+button{width:100%;padding:17px;border:none;border-radius:16px;font-size:18px;font-weight:bold;margin:8px 0;cursor:pointer}
+#splitBtn{background:linear-gradient(90deg,#00c853,#64dd17);color:#fff}
+#allBtn{background:#2196f3;color:#fff}
+#splitBtn:disabled,#allBtn:disabled{background:#555;color:#bbb}
+#status{color:#ffeb3b;text-align:center;line-height:1.7}
+.part{background:#23233d;border:2px solid #00e5ff;border-radius:16px;padding:14px;margin:10px 0}
+.part a{display:block;background:#00c853;color:#fff;text-align:center;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold}
+.footer{color:#ff4081;font-weight:bold}
+.footer small{display:block;color:#888;font-weight:normal}
+</style></head><body>
+<h1>✂️ <span>AUNG MIN THU</span><br>Video Splitter</h1>
 <div class="card">
-<label class="box" for="videoInput">
+<div class="box" id="pickBox">
 <div class="ic">🎬</div>
-<div><b>Video ထည့်ရန်</b><span>MP4 / MOV • နှိပ်ပြီး ရွေးပါ</span>
+<div><b style="font-size:19px">Video ထည့်ရန်</b><br>
+<span style="color:#bbb;font-size:13px">MP4 / MOV • နှိပ်ပြီး ရွေးပါ</span>
 <div class="fn" id="fileName">Video မရွေးရသေးဘူး</div></div>
-</label>
-<input type="file" id="videoInput" accept="video/*">
+</div>
+<input type="file" id="videoInput" accept="video/*,.mp4,.mov,.mkv" style="width:100%;margin:12px 0;color:#fff">
 <video id="preview" controls playsinline></video>
-<p id="info"></p>
-
-<h3 style="text-align:left">တစ်ပိုင်းကို ဘယ်နှမိနစ် ဖြတ်မလဲ?</h3>
+<div class="calc" id="calc"></div>
+<h3>✂️ ဘယ်နှမိနစ် တစ်ပိုင်း ဖြတ်မလဲ?</h3>
 <select id="minSelect">
 <option value="1">1 မိနစ် တစ်ပိုင်း</option>
 <option value="3">3 မိနစ် တစ်ပိုင်း</option>
@@ -49,17 +44,85 @@ video{width:100%;border-radius:16px;display:none;margin:10px 0;background:#000}
 <option value="6" selected>6 မိနစ် တစ်ပိုင်း</option>
 <option value="10">10 မိနစ် တစ်ပိုင်း</option>
 </select>
-
-<button id="splitBtn">✂️ အမြန်ဖြတ်မယ် (Server မလို)</button>
-<p id="status">Video အရင် ရွေးပေးဦး</p>
+<button id="splitBtn">✨ အပိုင်းပိုင်း ဖြတ်မယ်</button>
+<button id="allBtn" disabled>⬇️ အားလုံး တစ်ခါတည်း ဒေါင်းမယ်</button>
+<p id="status">Video အရင် ရွေးပေးဦး<br>⚡ Server မချိတ်ဘူး၊ ဖုန်းထဲမှာတင် ဖြတ်မယ်</p>
 </div>
-
-<div class="card">
-<h3 style="text-align:left">✅ ဖြတ်ပြီးသား အပိုင်းတွေ</h3>
-<div id="result"><p style="color:#aaa">မဖြတ်ရသေးဘူး</p></div>
-</div>
-
+<div class="card"><h3>✅ ဖြတ်ပြီးသား အပိုင်းတွေ</h3>
+<div id="result"><p style="color:#aaa">မဖြတ်ရသေးဘူး</p></div></div>
 <p class="footer">AMT VIDEO SPLITTER<small>Made by Aung Min Thu ❤️</small></p>
-
 <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
 <script src="https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
+<script>
+let videoFile=null,duration=0,ffmpeg=null,links=[];
+const $=id=>document.getElementById(id);
+const videoInput=$('videoInput'),preview=$('preview'),
+status=$('status'),calc=$('calc'),result=$('result');
+$('pickBox').onclick=()=>videoInput.click();
+function fmt(s){s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,'0');}
+function showCalc(){
+  if(!duration) return;
+  const m=parseInt($('minSelect').value),sec=m*60;
+  const full=Math.floor(duration/sec),rem=Math.round(duration%sec);
+  const total=full+(rem>0?1:0);
+  calc.style.display='block';
+  calc.innerHTML="▶️ Video အရှည်: "+fmt(duration)+" ("+Math.floor(duration/60)+" မိနစ် "+Math.round(duration%60)+" စက္ကန့်)<br>"+
+  "✂️ "+m+" မိနစ် x "+full+" ပုဒ်"+(rem>0?" + နောက်ဆုံး "+fmt(rem):"")+" =<br>"+
+  "<b>စုစုပေါင်း "+total+" ပုဒ် ထွက်မယ်!</b><br>"+
+  "<span class='gray'>ဥပမာ: 68 မိနစ် ဆို 6 မိနစ် 11 ပုဒ် + 2 မိနစ် 1 ပုဒ် = 12 ပုဒ်</span>";
+}
+$('minSelect').onchange=showCalc;
+videoInput.onchange=()=>{
+  videoFile=videoInput.files[0];
+  if(!videoFile) return;
+  $('fileName').textContent="✅ "+videoFile.name;
+  status.textContent="Video ရပြီ၊ ဖတ်နေတယ်...";
+  preview.src=URL.createObjectURL(videoFile);
+  preview.style.display='block';
+  preview.onloadedmetadata=()=>{
+    duration=preview.duration;
+    showCalc();
+    status.textContent="အဆင်သင့် ✅ အစိမ်းခလုတ် နှိပ်လို့ရပြီ";
+  };
+};
+$('allBtn').onclick=async()=>{
+  for(let i=0;i<links.length;i++){
+    const a=document.createElement('a');
+    a.href=links[i].url; a.download=links[i].name; a.click();
+    await new Promise(r=>setTimeout(r,800));
+  }
+};
+$('splitBtn').onclick=async()=>{
+  if(!videoFile){alert("Video အရင် ရွေးပေးဦး 🙏");return;}
+  $('splitBtn').disabled=true; links=[]; result.innerHTML="";
+  const sec=parseInt($('minSelect').value)*60;
+  try{
+    if(!ffmpeg){
+      status.innerHTML="⏳ ပထမဆုံးအကြိမ် ပြင်ဆင်နေတယ်...<br>1 မိနစ်လောက် စောင့်ပေး၊ မပိတ်နဲ့";
+      ffmpeg=new FFmpegWASM.FFmpeg();
+      ffmpeg.on('progress',({progress})=>{
+        if(progress>0&&progress<=1) status.textContent="✂️ ဖြတ်နေတယ်... "+Math.round(progress*100)+"%";
+      });
+      await ffmpeg.load({
+        coreURL:"https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js",
+        wasmURL:"https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm"
+      });
+    }
+    status.textContent="📥 Video ဖတ်နေတယ်...";
+    await ffmpeg.writeFile('input.mp4',await FFmpegUtil.fetchFile(videoFile));
+    status.textContent="✂️ ဖုန်းထဲမှာ ဖြတ်နေတယ်... Server မစောင့်ရဘူး";
+    await ffmpeg.exec(['-i','input.mp4','-c','copy','-map','0',
+      '-segment_time',String(sec),'-f','segment',
+      '-reset_timestamps','1','part_%03d.mp4']);
+    const files=await ffmpeg.listDir('/');
+    const parts=files.filter(f=>f.name.startsWith('part_'))
+      .sort((a,b)=>a.name.localeCompare(b.name));
+    for(let i=0;i<parts.length;i++){
+      const data=await ffmpeg.readFile(parts[i].name);
+      const blob=new Blob([data.buffer],{type:'video/mp4'});
+      const url=URL.createObjectURL(blob);
+      const name="AMT_Part_"+(i+1)+".mp4";
+      links.push({url,name});
+      const div=document.createElement('div');div.className='part';
+      div.innerHTML="<b>အပိုင်း "+(i+1)+" / "+parts.length+"</b> • "+
+        (blob.size/1024/1024).toFixed(1
