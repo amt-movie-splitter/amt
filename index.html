@@ -1,103 +1,65 @@
 <!DOCTYPE html>
-<html lang="my"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AMT Movie Splitter</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700;900&display=swap" rel="stylesheet">
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMT Video Splitter - Aung Min Thu</title>
 <style>
-*{font-family:'Noto Sans Myanmar',sans-serif;box-sizing:border-box}
-body{background:#0f0f1a;color:#fff;padding:16px;max-width:620px;margin:auto}
-h1{text-align:center;font-weight:900;background:linear-gradient(90deg,#facc15,#ff5e8a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:28px}
-.card{background:#1e1e32;border:1px solid #333;padding:16px;border-radius:18px;margin:14px 0}
-label{font-weight:700;display:block;margin-bottom:6px}
-input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;font-size:16px}
-button{width:100%;padding:15px;border:none;border-radius:14px;font-size:17px;font-weight:900;cursor:pointer;margin-top:8px}
-.btn-yellow{background:#facc15;color:#000}.btn-green{background:#22c55e;color:#fff}.btn-blue{background:#3b82f6;color:#fff}
-video,iframe{width:100%;border-radius:14px;background:#000;min-height:200px}
-#previewBox{display:none}
-.part{background:#111;border:1px solid #444;padding:12px;border-radius:12px;margin:8px 0}
-.part b{color:#facc15}.part a{display:block;background:#facc15;color:#000;padding:10px;border-radius:10px;text-decoration:none;font-weight:900;text-align:center;margin-top:8px}
-.calc{background:#111;border:1px dashed #facc15;padding:12px;border-radius:12px;margin-top:10px;color:#facc15}
-small{color:#aaa}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b18;color:#fff;font-family:Arial;text-align:center;padding:16px}
+h1{font-size:28px} h1 span{color:#ff4081}
+.card{background:#1a1a2e;padding:18px;border-radius:22px;max-width:520px;margin:14px auto}
+.box{display:flex;align-items:center;gap:14px;background:#23233d;border:2px solid #ff4081;border-radius:16px;padding:14px;margin:10px 0;cursor:pointer;text-align:left}
+.ic{width:56px;height:56px;min-width:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:#ff4081}
+.box b{font-size:19px;display:block}
+.box span{font-size:13px;color:#bbb}
+.fn{font-size:12px;color:#ffe082;margin-top:4px;word-break:break-all}
+input[type=file]{display:none}
+select,input[type=number]{width:100%;padding:13px;margin:10px 0;border-radius:12px;border:1px solid #444;background:#23233d;color:#fff;font-size:16px;text-align:center}
+button{width:100%;padding:15px;margin:8px 0;border-radius:14px;border:none;font-size:17px;font-weight:bold;cursor:pointer}
+#splitBtn{background:linear-gradient(90deg,#ff4081,#ff9100);color:#fff}
+#splitBtn:disabled{background:#555;color:#bbb}
+#status{color:#ffeb3b;margin:12px;line-height:1.6}
+video{width:100%;border-radius:16px;display:none;margin:10px 0;background:#000}
+.part{background:#23233d;border:2px solid #00e5ff;border-radius:16px;padding:14px;margin:10px 0;text-align:left}
+.part a{display:block;background:#00c853;color:#fff;text-decoration:none;text-align:center;padding:13px;border-radius:12px;font-weight:bold;margin-top:10px}
+.footer{color:#ff4081;font-size:19px;font-weight:bold;margin-top:22px}
+.footer small{display:block;color:#888;font-size:13px;font-weight:normal}
+</style>
+</head>
 <body>
-<h1>🎬 AMT Movie Splitter</h1>
+<h1>✂️ <span>AUNG MIN THU</span><br>Video Splitter AI</h1>
+<p>⚡ Server မလိုဘူး • ဖုန်းထဲမှာတင် အမြန်ဖြတ်မယ်</p>
 
 <div class="card">
-<label>🔗 1. YouTube Link ချပါ</label>
-<input id="ytUrl" placeholder="https://youtube.com/watch?v=...">
-<button class="btn-yellow" onclick="showYT()">👀 Video ကြည့်မယ် / Preview ပြမယ်</button>
-<div id="previewBox"><iframe id="ytFrame" allowfullscreen></iframe><p>✅ Preview ပေါ်လာပြီ!</p><small>⚠️ YouTube က Block ထားလို့ Snaptube နဲ့ ဒေါင်းပြီး အောက်မှာ တင်ပြီး ဖြတ်ပါ။</small></div>
+<label class="box" for="videoInput">
+<div class="ic">🎬</div>
+<div><b>Video ထည့်ရန်</b><span>MP4 / MOV • နှိပ်ပြီး ရွေးပါ</span>
+<div class="fn" id="fileName">Video မရွေးရသေးဘူး</div></div>
+</label>
+<input type="file" id="videoInput" accept="video/*">
+<video id="preview" controls playsinline></video>
+<p id="info"></p>
+
+<h3 style="text-align:left">တစ်ပိုင်းကို ဘယ်နှမိနစ် ဖြတ်မလဲ?</h3>
+<select id="minSelect">
+<option value="1">1 မိနစ် တစ်ပိုင်း</option>
+<option value="3">3 မိနစ် တစ်ပိုင်း</option>
+<option value="5">5 မိနစ် တစ်ပိုင်း</option>
+<option value="6" selected>6 မိနစ် တစ်ပိုင်း</option>
+<option value="10">10 မိနစ် တစ်ပိုင်း</option>
+</select>
+
+<button id="splitBtn">✂️ အမြန်ဖြတ်မယ် (Server မလို)</button>
+<p id="status">Video အရင် ရွေးပေးဦး</p>
 </div>
 
 <div class="card">
-<label>📱 2. ဖုန်းထဲက Video တင်ပါ</label>
-<input type="file" id="fileInput" accept="video/*">
-<video id="phoneVideo" controls playsinline style="margin-top:10px"></video>
-<p id="fileInfo">Video မရွေးရသေးဘူး</p>
-<div id="calcBox" class="calc" style="display:none"></div>
-<label>✂️ ဘယ်နှစ်မိနစ် တစ်ပိုင်း ဖြတ်မလဲ?</label>
-<select id="mins" onchange="updateCalc()"><option value="6">6 မိနစ် တစ်ပိုင်း</option><option value="10">10 မိနစ် တစ်ပိုင်း</option><option value="15">15 မိနစ် တစ်ပိုင်း</option></select>
-<button class="btn-green" onclick="splitPhone()">✨ အပိုင်းပိုင်း ဖြတ်မယ်</button>
-<button class="btn-blue" onclick="downloadAll()">⬇️ အားလုံး တစ်ခါတည်း ဒေါင်းမယ်</button>
-<p id="splitStatus"></p>
-<div id="partsList"></div>
+<h3 style="text-align:left">✅ ဖြတ်ပြီးသား အပိုင်းတွေ</h3>
+<div id="result"><p style="color:#aaa">မဖြတ်ရသေးဘူး</p></div>
 </div>
 
-<script>
-const API="https://amt-server-pjxw.onrender.com";
-let currentFile=null, currentParts=[], currentDur=0;
-function getYTId(u){let m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([a-zA-Z0-9_-]{11})/);return m?m[1]:null;}
-function showYT(){let u=document.getElementById('ytUrl').value.trim();let id=getYTId(u);if(!id){alert('Link မှားနေတယ်!');return;}document.getElementById('previewBox').style.display='block';document.getElementById('ytFrame').src='https://www.youtube.com/embed/'+id;}
-function fmt(s){let m=Math.floor(s/60),sec=Math.floor(s%60);return m+':'+String(sec).padStart(2,'0');}
-function updateCalc(){
-  if(!currentDur) return;
-  let mins=parseInt(document.getElementById('mins').value);
-  let totalMin=Math.floor(currentDur/60), remSec=Math.round(currentDur%60);
-  let full=Math.floor(currentDur/(mins*60));
-  let lastSec=currentDur - full*mins*60;
-  let totalParts=Math.ceil(currentDur/(mins*60));
-  let box=document.getElementById('calcBox'); box.style.display='block';
-  box.innerHTML=`📐 Video အရှည်: ${fmt(currentDur)} (${Math.floor(currentDur/60)} မိနစ် ${Math.round(currentDur%60)} စက္ကန့်)<br>✂️ ${mins} မိနစ် x ${full} ပုဒ် + နောက်ဆုံး ${fmt(lastSec)} = စုစုပေါင်း <b>${totalParts} ပုဒ်</b> ထွက်မယ်!<br><small>ဥပမာ: 68 မိနစ် ဆို 6 မိနစ် 11 ပုဒ် + 2 မိနစ် 1 ပုဒ် = 12 ပုဒ်</small>`;
-}
-document.getElementById('fileInput').addEventListener('change',e=>{
-  currentFile=e.target.files[0]; if(!currentFile) return;
-  // 0 MB ဆို File အလွတ်!
-  if(currentFile.size < 1000){
-    document.getElementById('fileInfo').innerHTML='❌ ဒီ File က 0 MB! ဒေါင်းတာ မပြီးသေးဘူး! Snaptube မှာ ပြန်ဒေါင်းပါ!';
-    alert('❌ Video က 0 MB! File အလွတ်ပဲ! Snaptube မှာ ဒေါင်းတာ ပြီးတဲ့အထိ စောင့်ပြီး ပြန်တင်ပါ!');
-    return;
-  }
-  let v=document.getElementById('phoneVideo');
-  v.src=URL.createObjectURL(currentFile);
-  v.onloadedmetadata=()=>{ currentDur=v.duration; updateCalc(); };
-  // HEVC ဆို Preview မပေါ်လဲ ဖြတ်လို့ရတယ်
-  v.onerror=()=>{ document.getElementById('fileInfo').innerHTML='✅ '+currentFile.name+' - '+(currentFile.size/1024/1024).toFixed(1)+' MB<br>⚠️ ဖုန်း Video ကြောင့် Preview မပေါ်ပေမယ့် ဖြတ်လို့ရတယ်! အောက်က ဖြတ်မယ် နှိပ်ပါ!'; };
-  document.getElementById('fileInfo').innerHTML='✅ '+currentFile.name+' - '+(currentFile.size/1024/1024).toFixed(1)+' MB ရွေးပြီးပြီ!';
-  // duration သိဖို့ 1 စက္ကန် စောင့်
-  setTimeout(()=>{ if(v.duration && isFinite(v.duration)){ currentDur=v.duration; updateCalc(); } },1000);
-});
-async function splitPhone(){
-  if(!currentFile){alert('အရင် Video ရွေးပါ!');return;}
-  if(currentFile.size<1000){alert('File က 0 MB! ပြန်ဒေါင်းပါ!');return;}
-  let mins=document.getElementById('mins').value;
-  let status=document.getElementById('splitStatus'); let list=document.getElementById('partsList');
-  status.innerText='⏳ Server မှာ ဖြတ်နေတယ်... 1-3 မိနစ် စောင့်ပါ... မပိတ်နဲ့!';
-  list.innerHTML=''; currentParts=[];
-  try{
-    let fd=new FormData(); fd.append('video',currentFile); fd.append('splitMinutes',mins);
-    let r=await fetch(API+'/split',{method:'POST',body:fd});
-    let d=await r.json();
-    if(!d.success){ status.innerText='❌ '+d.error; return; }
-    // ဒီမှာ အတိအကျ - နောက်ဆုံး အပိုင်း အပါအဝင်
-    currentParts=d.parts;
-    status.innerText=`✅ အောင်မြင်ပြီ! စုစုပေါင်း ${d.totalParts} ပုဒ် ရပြီ! (အစကနေ အဆုံးထိ)`;
-    list.innerHTML=d.parts.map((p,i)=>{
-      let isLast=(i===d.parts.length-1);
-      return `<div class="part"><b>Part ${p.index} ${isLast?'⭐ နောက်ဆုံး':''}</b><br>${p.start} ➜ ${p.end} (${p.duration} စက္ကန့်)<br><a href="${API}${p.url}" download>⬇️ Part ${p.index} ဒေါင်းမယ်</a></div>`;
-    }).join('');
-  }catch(e){ status.innerText='❌ Failed to fetch - Server အိပ်နေတယ်! 1 မိနစ် စောင့်ပြီး ပြန်နှိပ်ပါ! အရင် '+API+' ကို ဖွင့်ပြီး AMT Server OK ပေါ်အောင် လုပ်ပါ!'; }
-}
-function downloadAll(){
-  if(!currentParts.length){alert('အရင် ဖြတ်ပါ!');return;}
-  currentParts.forEach((p,i)=>{ setTimeout(()=>{ window.open(API+p.url,'_blank'); }, i*800); });
-}
-</script></body></html>
+<p class="footer">AMT VIDEO SPLITTER<small>Made by Aung Min Thu ❤️</small></p>
+
+<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+<script src="https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
