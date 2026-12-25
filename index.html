@@ -39,7 +39,7 @@ button{width:100%;padding:22px;border:none;border-radius:20px;font-size:21px;fon
 var videoFile=null,duration=0,ffmpeg=null,links=[];
 function fmt(s){s=Math.round(s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
 function showCalc(){if(!duration)return;var m=+minSelect.value,sec=m*60,full=Math.floor(duration/sec),rem=Math.round(duration%sec),total=full+(rem>0?1:0);calc.style.display='block';calc.innerHTML="▶️ Video အရှည်: "+fmt(duration)+" ("+Math.floor(duration/60)+" မိနစ် "+Math.round(duration%60)+" စက္ကန့်)<br>✂️ "+m+" မိနစ် x "+full+" ပုဒ်"+(rem>0?" + နောက်ဆုံး: "+fmt(rem):"")+" =<br><b>စုစုပေါင်း: "+total+" ပုဒ် ထွက်မယ်!</b><br><span class='gray'>ဥပမာ: 68 မိနစ် ဆို 6 မိနစ် 11 ပုဒ် + 2 မိနစ် 1 ပုဒ် = 12 ပုဒ်</span>";}
-function pickVideo(i){videoFile=i.files[0];if(!videoFile)return;statusEl.textContent="✅ "+videoFile.name+" ရပြီ";preview.src=URL.createObjectURL(videoFile);preview.style.display='block';preview.onloadedmetadata=function(){duration=preview.duration;showCalc();statusEl.textContent="အဆင်သင့် ✅ အစိမ်းခလုတ် နှိပ်လို့ရပြီ";};}
+function pickVideo(i){videoFile=i.files[0];if(!videoFile)return;var mb=(videoFile.size/1048576).toFixed(0);statusEl.textContent="✅ "+videoFile.name+" ("+mb+" MB) ရပြီ";preview.src=URL.createObjectURL(videoFile);preview.style.display='block';preview.onloadedmetadata=function(){duration=preview.duration;showCalc();statusEl.textContent=mb>200?"⚠️ ဖိုင် "+mb+" MB ကြီးလွန်းတယ်၊ ဖုန်း Memory မလောက်နိုင်ဘူး":"အဆင်သင့် ✅ အစိမ်းခလုတ် နှိပ်လို့ရပြီ";};}
 async function downloadAll(){for(var i=0;i<links.length;i++){var a=document.createElement('a');a.href=links[i].url;a.download=links[i].name;a.click();await new Promise(r=>setTimeout(r,800));}}
 </script>
 <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.0/dist/ffmpeg.min.js"></script>
@@ -49,10 +49,9 @@ if(!videoFile){alert("Video အရင် ရွေးပေးဦး 🙏");retu
 splitBtn.disabled=true;links=[];result.innerHTML="";
 var sec=(+minSelect.value)*60;
 try{
-if(!ffmpeg){
+if(!ffmpeg||!ffmpeg.isLoaded()){
 statusEl.textContent="⏳ ပထမဆုံးအကြိမ် ပြင်ဆင်နေတယ်... 1 မိနစ်စောင့်ပါ... မပိတ်နဲ့!";
-var createFFmpeg=FFmpeg.createFFmpeg;
-ffmpeg=createFFmpeg({log:true,corePath:"https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js"});
+ffmpeg=FFmpeg.createFFmpeg({log:true,corePath:"https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js"});
 ffmpeg.setProgress(function(p){if(p.ratio>0&&p.ratio<=1)statusEl.textContent="⏳ ဖုန်းထဲမှာ ဖြတ်နေတယ်... "+Math.round(p.ratio*100)+"% မပိတ်နဲ့!";});
 await ffmpeg.load();
 }
@@ -60,7 +59,7 @@ statusEl.textContent="⏳ ဖုန်းထဲမှာ ဖြတ်နေတ�
 ffmpeg.FS('writeFile','input.mp4',await FFmpeg.fetchFile(videoFile));
 await ffmpeg.run('-i','input.mp4','-c','copy','-map','0','-segment_time',String(sec),'-f','segment','-reset_timestamps','1','part_%03d.mp4');
 var files=ffmpeg.FS('readdir','/').filter(function(f){return f.indexOf('part_')==0;}).sort();
-if(files.length==0)throw new Error("အပိုင်း မထွက်လာဘူး၊ Video format မကိုက်တာ ဖြစ်မယ်");
+if(files.length==0)throw new Error("အပိုင်း မထွက်လာဘူး");
 for(var i=0;i<files.length;i++){
 var data=ffmpeg.FS('readFile',files[i]);
 var blob=new Blob([data.buffer],{type:'video/mp4'}),url=URL.createObjectURL(blob),name="AMT_Part_"+(i+1)+".mp4";
@@ -72,7 +71,7 @@ result.appendChild(d);ffmpeg.FS('unlink',files[i]);
 ffmpeg.FS('unlink','input.mp4');allBtn.disabled=false;
 statusEl.textContent="ရပြီ ✅ "+files.length+" ပုဒ် ဖြတ်ပြီးပြီ";
 result.scrollIntoView({behavior:'smooth'});
-}catch(e){statusEl.innerHTML="❌ မရဘူး ဖြစ်သွားတယ်<br>"+(e&&e.message?e.message:JSON.stringify(e));}
+}catch(e){ffmpeg=null;statusEl.innerHTML="❌ မရဘူး ဖြစ်သွားတယ်<br>"+(e&&e.message?e.message:e)+"<br>ဖိုင်ကြီးရင် Memory မလောက်တာပါ";}
 splitBtn.disabled=false;
 }
 </script></body></html>
