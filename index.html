@@ -1,72 +1,128 @@
 <!DOCTYPE html>
-<html lang="my"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Video Splitter - Aung Min Thu</title>
+<html lang="my"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMT - All In One</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;padding:18px}
-h2{text-align:center}h2 span{color:#ff4081}
-video{width:100%;border-radius:14px;display:none;margin:12px 0;background:#111}
-.calc{border:2px dashed #b8860b;border-radius:14px;padding:18px;color:#d4a017;font-size:19px;line-height:1.9;display:none;margin:14px 0}
-.calc .gray{color:#999;font-size:16px}
-label{font-size:20px;font-weight:bold;display:block;margin:20px 0 10px}
-select{width:100%;padding:18px;border-radius:14px;background:#111;color:#ccc;border:1px solid #333;font-size:18px}
-button{width:100%;padding:22px;border:none;border-radius:20px;font-size:21px;font-weight:bold;margin:14px 0;color:#fff}
-#splitBtn{background:linear-gradient(90deg,#00c853,#76ff03)}
-#allBtn{background:linear-gradient(90deg,#1565c0,#2196f3)}
-#allBtn:disabled,#splitBtn:disabled{opacity:.6}
-#statusEl{font-size:18px;line-height:1.7;word-break:break-all}
-.part{border:2px solid #00e5ff;border-radius:16px;padding:14px;margin:12px 0}
-.part a{display:block;background:#00c853;color:#fff;text-align:center;padding:15px;border-radius:14px;text-decoration:none;font-weight:bold}
-.footer{text-align:center;color:#ff4081;font-weight:bold}.footer small{display:block;color:#888;font-weight:normal}
-</style></head><body>
-<h2>✂️ <span>AUNG MIN THU</span> Video Splitter</h2>
-<input type="file" id="videoInput" accept="video/*,.mp4,.mov,.mkv" style="width:100%;color:#fff;margin:10px 0" onchange="pickVideo(this)">
-<video id="preview" controls playsinline></video>
-<div class="calc" id="calc"></div>
-<label>✂️ ဘယ်နှမိနစ် တစ်ပိုင်း ဖြတ်မလဲ?</label>
-<select id="minSelect" onchange="showCalc()">
-<option value="1">1 မိနစ် တစ်ပိုင်း</option>
-<option value="3">3 မိနစ် တစ်ပိုင်း</option>
-<option value="5">5 မိနစ် တစ်ပိုင်း</option>
-<option value="6" selected>6 မိနစ် တစ်ပိုင်း</option>
-<option value="10">10 မိနစ် တစ်ပိုင်း</option></select>
-<button id="splitBtn" onclick="splitVideo()">✨ အပိုင်းပိုင်း ဖြတ်မယ်</button>
-<button id="allBtn" disabled onclick="downloadAll()">⬇️ အားလုံး တစ်ခါတည်း ဒေါင်းမယ်</button>
-<p id="statusEl">Video အရင် ရွေးပေးဦး</p>
-<div id="result"></div>
-<p class="footer">AMT VIDEO SPLITTER<small>Made by Aung Min Thu ❤️</small></p>
+*{font-family:'Noto Sans Myanmar',sans-serif;box-sizing:border-box}
+body{background:#0f0f1a;color:#fff;padding:14px;max-width:640px;margin:auto}
+h1{text-align:center;font-size:26px;font-weight:900;background:linear-gradient(90deg,#facc15,#ff5e8a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.card{background:#1e1e32;border:1px solid #333;padding:16px;border-radius:18px;margin:12px 0}
+label{font-weight:700;display:block;margin:8px 0 6px}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#111;color:#fff;font-size:16px}
+button{width:100%;padding:15px;border:none;border-radius:14px;font-size:17px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn-yellow{background:#facc15;color:#000}.btn-pink{background:#ff5e8a;color:#fff}.btn-blue{background:#3b82f6;color:#fff}.btn-green{background:#22c55e;color:#fff}
+video{width:100%;border-radius:14px;background:#000;min-height:180px}
+.part{background:#111;border:1px solid #444;padding:12px;border-radius:12px;margin:8px 0}
+.part a{display:block;background:#facc15;color:#000;padding:10px;border-radius:10px;text-decoration:none;font-weight:900;text-align:center;margin-top:8px}
+.calc{background:#111;border:1px dashed #facc15;padding:12px;border-radius:12px;color:#facc15}
+.done{border-color:#22c55e!important}
+small{color:#aaa}
+.step{font-size:13px;background:#facc15;color:#000;padding:4px 10px;border-radius:20px;font-weight:900}
+</style></head>
+<body>
+<h1>🎬 AMT All In One</h1>
+<p style="text-align:center;color:#aaa">Video တင် → ဖြတ် → အသံပြောင်း → ဒေါင်း<br>အားလုံး ဒီဆိုဒ်တစ်ခုတည်းမှာ!</p>
+
+<!-- STEP 1 : UPLOAD -->
+<div class="card">
+<span class="step">STEP 1</span>
+<label>📱 Video တင်ပါ</label>
+<input type="file" id="fileInput" accept="video/*">
+<video id="phoneVideo" controls playsinline></video>
+<p id="fileInfo">Video မရွေးရသေးဘူး</p>
+<div id="calcBox" class="calc" style="display:none"></div>
+<label>✂️ ဘယ်နှစ်မိနစ် ဖြတ်မလဲ?</label>
+<select id="mins"><option value="6">6 မိနစ် တစ်ပိုင်း</option><option value="10">10 မိနစ် တစ်ပိုင်း</option></select>
+<button class="btn-yellow" onclick="splitVideo()">✨ ဖြတ်မယ်</button>
+<p id="splitStatus"></p>
+</div>
+
+<!-- STEP 2 : VOICE -->
+<div class="card">
+<span class="step">STEP 2</span>
+<label>🎤 အသံ ရွေးပါ</label>
+<select id="voiceType">
+<option value="1.3">🌸 ကောင်မလေး အသံ - သဘာဝကျတယ်</option>
+<option value="1.5">💖 ကောင်မလေး အသံ - ချိုတယ်</option>
+<option value="0.75">🧔 ကောင်လေး အသံ - နိမ့်တယ်</option>
+<option value="0.6">👹 ဘီလူး အသံ - ပျော်စရာ</option>
+</select>
+<button class="btn-pink" onclick="changeAllVoices()">✨ အားလုံး အသံ ပြောင်းမယ်</button>
+<p id="voiceStatus"></p>
+</div>
+
+<!-- STEP 3 : DOWNLOAD -->
+<div class="card">
+<span class="step">STEP 3</span>
+<label>⬇️ ရလာတဲ့ Video တွေ</label>
+<div id="partsList"><p style="color:#aaa">အရင် Step 1 ဖြတ်ပါ!</p></div>
+<button class="btn-blue" onclick="downloadAll()">⬇️ ပြောင်းပြီးသား အားလုံး ဒေါင်းမယ်</button>
+<p><small>⚠️ Server အိပ်နေရင် အရင် ဒါကို ဖွင့်ပါ: <a href="https://amt-server-pjxw.onrender.com" target="_blank" style="color:#facc15">AMT Server OK</a> ပေါ်အောင် 1 မိနစ် စောင့်ပါ!</small></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.min.js"></script>
 <script>
-var SERVER="https://amt-server-pjxw.onrender.com";
-var videoFile=null,duration=0,links=[];
-function fmt(s){s=Math.round(s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
-function showCalc(){if(!duration)return;var m=+minSelect.value,sec=m*60,full=Math.floor(duration/sec),rem=Math.round(duration%sec),total=full+(rem>0?1:0);calc.style.display='block';calc.innerHTML="▶️ Video အရှည်: "+fmt(duration)+" ("+Math.floor(duration/60)+" မိနစ် "+Math.round(duration%60)+" စက္ကန့်)<br>✂️ "+m+" မိနစ် x "+full+" ပုဒ်"+(rem>0?" + နောက်ဆုံး: "+fmt(rem):"")+" =<br><b>စုစုပေါင်း: "+total+" ပုဒ် ထွက်မယ်!</b><br><span class='gray'>ဥပမာ: 68 မိနစ် ဆို 6 မိနစ် 11 ပုဒ် + 2 မိနစ် 1 ပုဒ် = 12 ပုဒ်</span>";}
-function pickVideo(i){videoFile=i.files[0];if(!videoFile)return;statusEl.textContent="✅ "+videoFile.name+" ("+(videoFile.size/1048576).toFixed(0)+" MB) ရပြီ";preview.src=URL.createObjectURL(videoFile);preview.style.display='block';preview.onloadedmetadata=function(){duration=preview.duration;showCalc();statusEl.textContent="အဆင်သင့် ✅ အစိမ်းခလုတ် နှိပ်လို့ရပြီ";};}
-function downloadAll(){links.forEach(function(u,i){setTimeout(function(){var a=document.createElement('a');a.href=u;a.click();},i*1000);});}
-function splitVideo(){
-if(!videoFile){alert("Video အရင် ရွေးပေးဦး 🙏");return;}
-splitBtn.disabled=true;allBtn.disabled=true;links=[];result.innerHTML="";
-statusEl.textContent="⏳ Server နိုးအောင် စောင့်နေတယ်... 50 စက္ကန့်လောက် ကြာနိုင်တယ်";
-var fd=new FormData();fd.append('video',videoFile);fd.append('minutes',minSelect.value);
-var xhr=new XMLHttpRequest();xhr.open('POST',SERVER+'/split');
-xhr.upload.onprogress=function(e){if(e.lengthComputable)statusEl.textContent="⏳ Server ကို ပို့နေတယ်... "+Math.round(e.loaded/e.total*100)+"% မပိတ်နဲ့!";};
-xhr.onload=function(){
-splitBtn.disabled=false;
-try{
-var data=JSON.parse(xhr.responseText);
-if(!data.parts||data.parts.length==0)throw new Error(xhr.responseText);
-data.parts.forEach(function(name,i){
-var url=SERVER+'/download/'+data.job+'/'+name;links.push(url);
-var d=document.createElement('div');d.className='part';
-d.innerHTML="<b>အပိုင်း "+(i+1)+" / "+data.parts.length+"</b><video controls playsinline src='"+url+"' style='display:block'></video><a href='"+url+"'>⬇️ အပိုင်း "+(i+1)+" ဒေါင်းမယ်</a>";
-result.appendChild(d);
+const API="https://amt-server-pjxw.onrender.com";
+let currentFile=null, currentParts=[], voiceParts=[], currentDur=0;
+function fmt(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
+function updateCalc(){
+  if(!currentDur) return;
+  let mins=parseInt(document.getElementById('mins').value);
+  let full=Math.floor(currentDur/(mins*60)); let last=currentDur-full*mins*60; let total=Math.ceil(currentDur/(mins*60));
+  let b=document.getElementById('calcBox'); b.style.display='block';
+  b.innerHTML=`📐 ${fmt(currentDur)} = ${mins} မိနစ် x ${full} ပုဒ် + နောက်ဆုံး ${fmt(last)} = <b>${total} ပုဒ်</b>`;
+}
+document.getElementById('mins').addEventListener('change',updateCalc);
+document.getElementById('fileInput').addEventListener('change',e=>{
+  currentFile=e.target.files[0]; if(!currentFile) return;
+  if(currentFile.size<1000){ document.getElementById('fileInfo').innerText='❌ 0 MB! ပြန်ဒေါင်းပါ!'; return; }
+  let v=document.getElementById('phoneVideo'); v.src=URL.createObjectURL(currentFile);
+  v.onloadedmetadata=()=>{ currentDur=v.duration; updateCalc(); };
+  document.getElementById('fileInfo').innerText='✅ '+currentFile.name+' - '+(currentFile.size/1024/1024).toFixed(1)+' MB';
+  setTimeout(()=>{ if(v.duration&&isFinite(v.duration)){currentDur=v.duration;updateCalc();} },1000);
 });
-allBtn.disabled=false;
-statusEl.textContent="ရပြီ ✅ "+data.parts.length+" ပုဒ် ဖြတ်ပြီးပြီ";
-result.scrollIntoView({behavior:'smooth'});
-}catch(e){statusEl.innerHTML="❌ Server က ပြန်ပြောတာ:<br>"+xhr.responseText;}
-};
-xhr.onerror=function(){splitBtn.disabled=false;statusEl.textContent="❌ Server နဲ့ ချိတ်မရဘူး၊ ခဏစောင့်ပြီး ထပ်နှိပ်ကြည့်";};
-xhr.send(fd);
-setTimeout(function(){if(splitBtn.disabled)statusEl.textContent="⏳ Server မှာ ဖြတ်နေတယ်... မပိတ်နဲ့!";},3000);
+async function splitVideo(){
+  if(!currentFile){alert('Video ရွေးပါ!');return;}
+  let mins=document.getElementById('mins').value;
+  let st=document.getElementById('splitStatus'); let list=document.getElementById('partsList');
+  st.innerText='⏳ Server မှာ ဖြတ်နေတယ်... 1-3 မိနစ် စောင့်ပါ... မပိတ်နဲ့!';
+  try{
+    let fd=new FormData(); fd.append('video',currentFile); fd.append('splitMinutes',mins);
+    let r=await fetch(API+'/split',{method:'POST',body:fd}); let d=await r.json();
+    if(!d.success){ st.innerText='❌ '+d.error; return; }
+    currentParts=d.parts; voiceParts=[];
+    st.innerText=`✅ ဖြတ်ပြီးပြီ! ${d.totalParts} ပုဒ် ရပြီ! အခု STEP 2 နှိပ်ပါ!`;
+    list.innerHTML=d.parts.map(p=>`<div class="part"><b>Part ${p.index}</b> - ${p.start} ➜ ${p.end}<br><small>⏳ အသံ မပြောင်းရသေးဘူး</small></div>`).join('');
+  }catch(e){ st.innerText='❌ Server အိပ်နေတယ်! အပေါ်က AMT Server OK Link ကို အရင် ဖွင့်ပါ!'; }
+}
+async function changeAllVoices(){
+  if(!currentParts.length){alert('အရင် STEP 1 ဖြတ်ပါ!');return;}
+  let pitch=parseFloat(document.getElementById('voiceType').value);
+  let vs=document.getElementById('voiceStatus'); let list=document.getElementById('partsList');
+  vs.innerText='⏳ အသံ ပြောင်းနေတယ်... 12 ပုဒ်ဆို 2-4 မိနစ် ကြာမယ်! မပိတ်နဲ့!';
+  try{
+    const {createFFmpeg, fetchFile}=FFmpeg; const ffmpeg=createFFmpeg({log:false});
+    if(!ffmpeg.isLoaded()) await ffmpeg.load();
+    voiceParts=[];
+    for(let i=0;i<currentParts.length;i++){
+      let p=currentParts[i];
+      vs.innerText=`⏳ Part ${p.index}/${currentParts.length} ကို အသံ ပြောင်းနေတယ်...`;
+      let res=await fetch(API+p.url); let blob=await res.blob();
+      await ffmpeg.FS('writeFile','in.mp4',await fetchFile(blob));
+      await ffmpeg.run('-i','in.mp4','-filter:a','asetrate=44100*'+pitch+',aresample=44100,atempo=1/'+pitch,'-c:v','copy','out.mp4');
+      let data=ffmpeg.FS('readFile','out.mp4');
+      let newBlob=new Blob([data.buffer],{type:'video/mp4'});
+      let url=URL.createObjectURL(newBlob);
+      voiceParts.push({url,name:'AMT_Part'+p.index+'_Voice.mp4',index:p.index,start:p.start,end:p.end});
+      ffmpeg.FS('unlink','in.mp4'); ffmpeg.FS('unlink','out.mp4');
+      list.innerHTML=voiceParts.map(vp=>`<div class="part done"><b>Part ${vp.index} ✅ အသံ ပြီးပြီ!</b><br>${vp.start} ➜ ${vp.end}<br><a href="${vp.url}" download="${vp.name}">⬇️ Part ${vp.index} ဒေါင်းမယ်</a></div>`).join('') +
+      currentParts.slice(voiceParts.length).map(p=>`<div class="part"><b>Part ${p.index}</b> - ${p.start} ➜ ${p.end}<br><small>⏳ စောင့်နေတယ်...</small></div>`).join('');
+    }
+    vs.innerText=`✅ အောင်ပြီ! ${voiceParts.length} ပုဒ် လုံး အသံ ပြောင်းပြီးပြီ!`;
+  }catch(e){ vs.innerText='❌ Error: '+e.message+' - Video အသေးလေးနဲ့ ပြန်စမ်းပါ!'; }
+}
+function downloadAll(){
+  if(!voiceParts.length){alert('အရင် အသံ ပြောင်းပါ!');return;}
+  voiceParts.forEach((p,i)=>{ setTimeout(()=>{ let a=document.createElement('a'); a.href=p.url; a.download=p.name; a.click(); }, i*1000); });
 }
 </script></body></html>
